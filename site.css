@@ -61,6 +61,7 @@ h2{font-size:clamp(40px,5.6vw,84px)}h3{font-size:20px;font-weight:600;letter-spa
 .jobs li{grid-template-columns:1fr}.pair{padding:0;display:grid;gap:16px}.pair .screen,.pair .screen+.screen{position:relative;width:100%}
 }
 @media(max-width:560px){.lens{aspect-ratio:1.3;border-radius:30%/38%;margin:0 calc(-1*var(--g) + 8px)}.lens img{width:80%}.say button{font-size:15px;padding:10px 16px}.links{gap:14px}.nav a{font-size:14px}.nav .name{letter-spacing:-.02em}.cols{grid-template-columns:1fr}.end{padding-top:14vh}.end h2{font-size:64px}.end .big{margin:12px 0 20px}.end .btn{justify-content:center;width:148px;margin:0 4px 10px;background:#ffffff2e}.end .btn:first-child{display:flex;width:304px;background:#fff}.c1{top:92px}}
+@media(min-aspect-ratio:5/4){.c2{top:12vh;max-width:22em;font-size:clamp(24px,min(3.6vw,6.4vh),60px)}}
 @media(max-height:480px){.c1{top:64px}.c1 h1{font-size:34px}.c1 p{font-size:15px}.view{top:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 #northgate::before,#career::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:100vw;height:min(1100px,100%);transform:translateX(-50%);background:radial-gradient(60% 50% at 50% 42%,#1c3a5e80,transparent),radial-gradient(38% 26% at 50% 62%,#d9824a3d,transparent)}#career::before{background:radial-gradient(70% 60% at 50% 0,#12253f99,transparent)}

@@ -134,6 +134,7 @@
 </section>
 </main>
 
+<script src="assets/film/lens.js"></script>
 <script>
 (function(){
   var $=function(s){ return document.querySelector(s); }, all=function(s){ return [].slice.call(document.querySelectorAll(s)); };
@@ -155,8 +156,22 @@
   function size(){ var d=Math.min(devicePixelRatio||1,2); cv.width=cv.clientWidth*d; cv.height=cv.clientHeight*d; pick(); draw(); }
   function draw(){
     var i=Math.round(now*(N-1)), im; for(var k=0;k<N&&!im;k++) im=frames[i-k]||frames[i+k]; if(!im) return;
-    var s=Math.max(cv.width/im.width,cv.height/im.height), w=im.width*s, h=im.height*s; cx.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);
+    var s=Math.max(cv.width/im.width,cv.height/im.height), w=im.width*s, h=im.height*s; cx.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h); lens(i,(cv.width-w)/2,(cv.height-h)/2,w,h);
   }
+  /* the lens display: the visitor's own place and time, drawn where the 3D scene puts the lens */
+  var zone='', place='', clock;
+  try{ zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+  if(zone.indexOf('/')>0 && zone.indexOf('Etc/')!==0) place=zone.split('/').pop().replace(/_/g,' ');
+  function time(){ return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}); }
+  function lens(i,x,y,w,h){
+    var q=window.LENS&&LENS[set][i], a=q?clamp((i/(N-1)-LENS.from[set])/.06):0; if(!a) return;
+    var u=2328, v=1210; cx.save();
+    cx.transform((q[2]-q[0])*w/u,(q[3]-q[1])*h/u,(q[4]-q[0])*w/v,(q[5]-q[1])*h/v,x+q[0]*w,y+q[1]*h);
+    cx.globalAlpha=a; cx.fillStyle='#b3ebbb'; cx.textBaseline='alphabetic'; cx.font='500 84px "Mona Sans"';
+    cx.textAlign='left'; cx.fillText(place||'Your time',60,152); cx.textAlign='right'; cx.fillText(time(),2268,152); cx.restore();
+  }
+  function minute(){ clearTimeout(clock); clock=setTimeout(function(){ if(!document.hidden) draw(); minute(); },60050-Date.now()%60000); }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ draw(); minute(); } });
   function words(){
     var p=want; c1.style.opacity=clamp(1-(p-.04)/.12); c1.style.transform='translateY('+(-p*160)+'px)'; c1.style.visibility=p>.17?'hidden':'';
     var a=clamp((p-.22)/.08)*clamp(1-(p-.46)/.08); c2.style.opacity=a; c2.style.visibility=a?'':'hidden';
@@ -164,7 +179,7 @@
   }
   function tick(){ now+=(clamp(want/.86)-now)*.16; draw(); if(Math.abs(clamp(want/.86)-now)>.0008) requestAnimationFrame(tick); else ticking=false; }
   function scroll(){ nav.classList.toggle('solid',scrollY>film.offsetHeight-innerHeight*.6); if(calm) return; want=clamp(scrollY/(film.offsetHeight-innerHeight)); words(); if(!ticking){ ticking=true; requestAnimationFrame(tick); } }
-  if(!calm){ size(); addEventListener('resize',size); } addEventListener('scroll',scroll,{passive:true}); scroll();
+  if(!calm){ size(); minute(); if(document.fonts&&document.fonts.load) document.fonts.load('500 84px "Mona Sans"').then(draw); addEventListener('resize',size); } addEventListener('scroll',scroll,{passive:true}); scroll();
 
   /* glasses: choose something to say */
   var img=$('#lens-img'), say=all('.say button'), turn=0;
