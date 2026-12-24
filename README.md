@@ -1,13 +1,12 @@
 # mnabikhel.github.io
-Portfolio — finance, accounting, and AI-directed builds.
+
+Muntaz Nabikhel's portfolio: finance software that shows its work.
 
 ## Structure
 
-- `index.html` — portfolio homepage (hero, featured build, work, projects, credentials, contact)
-- `northgate.html` — Northgate Constructors case study, including the interactive WIP Mini-Lab
-- `styles.css` — shared design system for both pages (no frameworks, no build step)
-- `screenshot-*.png`, `excel-*.png`, `headshot.jpg` — images used by the pages
-- `Northgate_*.pdf / .xlsx / .pbix` — downloadable case-study files
+- `index.html`, `site.css`: the homepage. The opening film is a set of still frames in `assets/film/`, picked by scroll position (`d` for wide screens, `m` for phones). The place and time in the lens come from the visitor's own device; `lens.js` says where the lens is in each frame
+- `northgate.html`, `styles.css`, `northgate.css`: the Northgate case study and its WIP calculator (`northgate.css` brings it into the homepage's look)
+- `assets/`: the film frames (rendered in Blender), product screens (all made-up data), the share image and the Mona Sans font (SIL Open Font License, see `mona-sans-LICENSE.txt`)
+- `Northgate_*.pdf` / `.xlsx`: case study downloads
 
-Fonts (Instrument Sans, Instrument Serif, JetBrains Mono) load from Google Fonts with system fallbacks.
-Open `index.html` directly or serve the folder with any static server to preview locally.
+No frameworks and no build step. Preview with `python3 -m http.server`, then open http://localhost:8000.

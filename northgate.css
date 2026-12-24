@@ -1,0 +1,60 @@
+/* Brings the Northgate case study into the site's identity (see site.css). Loads after styles.css. */
+@font-face{font-family:"Mona Sans";src:url(assets/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{color-scheme:dark;
+  --paper:#05070d;--paper-2:#0d1422;--card:#0d1422;--ink:#f4f5f8;--ink-2:#f4f5f8;--mut:#a3acbd;--mut-2:#a3acbd;
+  --line:#ffffff1f;--line-2:#ffffff33;--navy:#f0a066;--deep:#0d1422;--sky:#f0a066;--sky-2:#ffc48f;--amber:#ffcb6b;--amber-2:#ffcb6b;--flag:#ff8176;--green:#6be6a3;
+  --sans:"Mona Sans",system-ui,sans-serif;--serif:var(--sans);--mono:var(--sans);
+  --r:14px;--r-lg:16px;--r-xl:0px;
+}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.034em}
+.serif{font:inherit;font-style:normal;letter-spacing:inherit;color:inherit}
+.btn{border-radius:6px}
+.eyebrow{display:none}
+.meta .k,.toc .tt,.mcard .mi,.step .n,.find-l .ft,.ls,.out .ok,.lab label{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
+.brand-name{font-weight:600;font-size:15px}
+.nav.on{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cs-hero{background:var(--navy);color:#fff}
+.cs-hero .hero-bg{display:none}
+.cs-hero .lead,.cs-hero .lead b,.cs-hero .crumbs,.cs-hero .crumbs *{color:#fff}
+.cs-hero .meta .k{color:var(--mut)}.cs-hero .meta .v{color:var(--ink)}
+.lab{background:var(--ink)}
+.lab::before,.lab::after{display:none}
+.finds-light .c-red{background:#ffc3d8}.finds-light .c-amber{background:#ffe26a}.finds-light .c-blue{background:#eceefe}
+.finds-light .ft{color:var(--ink)!important}
+.reveal{opacity:1;transform:none;transition:none}
+img{height:auto}
+:root{--gutter:clamp(20px,5vw,72px);--wrap:calc(1320px + 2*var(--gutter))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nav-toggle{order:2}
+.nav-links,.nav-links a{font-size:16px}
+@media(min-width:861px){.nav-links a{border-radius:0;padding:10px 0;margin-left:26px}.nav-links a:hover,.nav-links a.nav-cta:hover{background:none;box-shadow:inset 0 -3px 0 currentColor}.nav-links a.nav-cta,.nav-links a.nav-cta:hover{color:var(--mut);background:none;transform:none}.nav-links a.nav-cta{box-shadow:none;font-weight:500}}
+.btn-primary{box-shadow:none}
+.cs-hero :focus-visible,.lab :focus-visible,.lb :focus-visible{outline-color:#fff}
+.mcard .mi,.step .n,.find-l .ft,.toc .n,.find-l::before,.cs-shots .frame-bar{display:none}
+.mcard,.step{border:0;border-top:3px solid var(--ink);border-radius:0;box-shadow:none;padding:16px 0 0}
+.mcard:hover,.step:hover{transform:none;box-shadow:none}
+.mcard h3,.find-l h3,.step h3{font-size:21px;letter-spacing:-.012em;line-height:1.2}
+.find-l{border:0;box-shadow:none;padding:24px 28px}
+.cs-shots{grid-template-columns:minmax(0,1fr);gap:32px}
+.cs-shots .frame{border-radius:10px}
+.lab input{font-family:var(--sans)!important;font-variant-numeric:normal;font-feature-settings:normal;border-radius:6px}
+.lab .out,.preset{border-radius:6px}
+.outs .ov{font-feature-settings:normal}
+.presets .pl{font-size:14px;letter-spacing:0;text-transform:none}
+.lab-head .ls{display:none}
+@media(max-width:860px){.foot-links a,.crumbs a{display:inline-flex;align-items:center;min-height:44px}.preset,.nav-links .nav-cta{min-height:44px}.nav-toggle{width:44px;height:44px}}
+@media(max-width:640px){.lb{justify-content:flex-start;overflow-x:auto;padding:72px 16px}.lb img{width:1100px;max-width:none;max-height:none;flex:none}.lb-close{position:fixed}}
+
+/* dark, to match the homepage */
+body{background:#05070d;color:#a3acbd}
+.nav,.nav.on{background:#05070dd9;color:#fff;border-color:transparent}.nav.on{backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.nav-links,.nav-links a{font-size:15px}.nav-links a,.nav-links a.nav-cta{color:#ffffffc7}.nav-links a:hover,.nav-links a.nav-cta:hover{color:#fff;box-shadow:none}
+.nav-toggle{background:none;color:#fff;border-color:#ffffff33}
+.cs-hero{background:linear-gradient(#04101f,#0d2844 38%,#3b4964 68%,#a0655a 88%,#d08f5f)}
+.cs-hero .meta{background:#05070d;border:0}.cs-hero .meta>*{background:none;border-color:var(--line)}.cs-hero .meta .v{color:#fff}
+.lab,.lab .out{background:#0d1422;border-color:var(--line)}.lab{box-shadow:0 0 0 1px #ffffff1f}.lab .out{background:#05070d}
+.finds-light>*{background:#0d1422!important}.finds-light .c-red h3{color:#ff8176}.finds-light .c-amber h3{color:#ffcb6b}.finds-light .c-blue h3{color:#8fc1f5}
+.mcard,.step{border-top:1px solid #ffffff33}
+.btn{border-radius:25px;min-height:50px;font-weight:600}.btn-primary,.btn-primary:hover{background:#fff;color:#05070d}.btn-ghost,.btn-line{background:#ffffff1c;color:#fff;border-color:transparent}
+footer{background:#05070d;border-color:var(--line)}
+h1,h2,h3{color:#f4f5f8}.finds-light h3{color:inherit}.mcard,.step{background:none!important}.step{padding-left:0!important}
