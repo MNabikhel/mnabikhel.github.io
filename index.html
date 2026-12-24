@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muntaz Nabikhel, AI Analyst in Corporate Finance</title>
-<meta name="description" content="Muntaz Nabikhel is an accountant turned AI Analyst in Corporate Finance at PCL Construction. See the finance software he builds as personal projects, with made-up data and a demo you can try.">
-<meta name="theme-color" content="#1d2bc9">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 12h24v24H12z' fill='%23ffc3d8'/%3E%3Cpath d='M8 8h24v24H8z' fill='%23ffe26a'/%3E%3Cpath d='M4 4h24v24H4z' fill='%231d2bc9'/%3E%3C/svg%3E">
+<meta name="description" content="Muntaz Nabikhel is an accountant turned AI Analyst in Corporate Finance at PCL Construction. See the finance software he builds as personal projects, shown with made-up data.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2305070d'/%3E%3Cg fill='none' stroke='%23f0a066' stroke-width='2.6'%3E%3Crect x='5' y='14' width='13' height='12' rx='5'/%3E%3Crect x='22' y='14' width='13' height='12' rx='5'/%3E%3Cpath d='M18 18h4'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Muntaz Nabikhel builds finance software that shows its work">
-<meta property="og:description" content="Accountant turned AI Analyst in Corporate Finance. Approve an invoice, watch a fraud email get stopped, and see how it all works.">
+<meta property="og:description" content="Accountant turned AI Analyst in Corporate Finance. Look through the glasses, watch a fraud email get stopped, and see how it all works.">
 <meta property="og:url" content="https://mnabikhel.github.io/">
 <meta property="og:image" content="https://mnabikhel.github.io/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,268 +19,165 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="nav" id="nav" aria-label="Main"><div class="in">
+<nav class="nav" id="nav" aria-label="Main">
   <a class="name" href="#top">Muntaz Nabikhel</a>
-  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-  <div class="links" id="links">
-    <a href="#closedesk">CloseDesk</a><a href="#apcoder">AP Coder</a><a href="#aether">Aether</a><a href="#glasses">Glasses</a><a href="#northgate">Northgate</a><a href="#job">On the job</a><a href="#contact">Contact</a>
-  </div>
-</div></nav>
+  <div class="links"><a href="#work">Work</a><a href="#career">Career</a><a href="#contact">Contact</a></div>
+</nav>
 
-<header class="hero on-dark" id="top"><div class="in">
-  <div>
-    <h1>I build finance software that shows its work.</h1>
-    <p class="big">I'm Muntaz Nabikhel, an accountant turned AI Analyst in Corporate Finance at PCL Construction in Edmonton. As personal projects, I build tools that read, code and check, then stop and ask a person. Try one: this made-up invoice needs your decision.</p>
-    <div class="acts"><a class="btn solid" href="#closedesk">See what I've built</a><a class="btn line" href="#contact">Contact me</a></div>
-  </div>
-
-  <div class="pad" id="demo">
-    <div class="stack" id="stack">
-      <section class="ply" data-ply="white" data-pos="0" aria-label="Invoice" tabindex="-1">
-        <div class="inv-top">
-          <div><strong>Prairie Steel &amp; Supply</strong>Bill to Northgate Constructors<br>Deliver to Edmonton, Alberta</div>
-          <div><strong>PS-4471</strong>Net 30</div>
-        </div>
-        <table class="lines">
-          <thead><tr><th scope="col">Item</th><th scope="col">Account</th><th scope="col">Amount</th></tr></thead>
-          <tbody>
-            <tr><td>Rebar 20M, 10 t</td><td><span class="code">5120 Steel</span></td><td>14,800.00</td></tr>
-            <tr><td>Anchor bolts, 400</td><td><span class="code">5140 Fasteners</span></td><td>1,800.00</td></tr>
-            <tr><td>Delivery</td><td><span class="code">5410 Freight</span></td><td>650.00</td></tr>
-          </tbody>
-        </table>
-        <div class="sum">
-          <div><span>GST 5%</span><span>862.50</span></div>
-          <div class="bad" id="pst"><span>PST 7%</span><span>1,207.50</span></div>
-          <div class="tot"><span>Total</span><span id="total">19,320.00</span></div>
-        </div>
-        <p class="verdict" id="verdict" aria-live="polite"><b>Check the PST.</b> The goods were delivered in Alberta, which has no provincial sales tax. You would overpay by $1,207.50.</p>
-        <div class="choices" id="choices">
-          <button class="btn solid" type="button" data-act="approve" style="background:var(--carbon);color:#fff">Approve without PST</button>
-          <button class="btn line" type="button" data-act="hold">Hold the invoice</button>
-        </div>
-      </section>
-      <section class="ply copy" data-ply="canary" data-pos="1" aria-label="Canary copy, note to the supplier" tabindex="-1">
-        <h2>Note to the supplier</h2>
-        <div id="supplier"></div>
-      </section>
-      <section class="ply copy" data-ply="pink" data-pos="2" aria-label="Pink copy, audit trail" tabindex="-1">
-        <h2>Audit trail</h2>
-        <ol id="trail"></ol>
-        <button class="again" type="button" id="again">Start over</button>
-      </section>
+<header class="film" id="top">
+  <div class="stick">
+    <picture><source media="(max-aspect-ratio:4/5)" srcset="assets/film/m/000.webp"><img class="poster" src="assets/film/d/000.webp" width="1440" height="810" alt="Black smart glasses on a dark reflective surface at dusk" fetchpriority="high"></picture>
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div class="cap c1" id="c1">
+      <h1>Finance software that shows its work.</h1>
+      <p>I'm Muntaz Nabikhel, an accountant turned AI Analyst in Corporate Finance at PCL Construction in Edmonton.</p>
     </div>
-    <div class="copies" id="copies" role="group" aria-label="Copies of this invoice">
-      <button type="button" data-show="white" aria-pressed="true">Invoice</button>
-      <button type="button" data-show="canary" aria-pressed="false">Supplier note</button>
-      <button type="button" data-show="pink" aria-pressed="false">Audit trail</button>
-    </div>
+    <p class="cap c2" id="c2">I set the rules. AI writes most of the code. Tests decide whether it ships.</p>
+    <div class="dim" id="dim"></div>
   </div>
-</div></header>
+</header>
 
 <main id="main">
-<section class="state"><div class="in">
-  <p>My work at PCL is confidential. The projects here are personal ones, shown with made-up data, so you can look as closely as you like.</p>
-  <p>I set the rules, AI writes most of the code, and tests decide whether it ships.</p>
-</div></section>
+<section class="note" id="work"><p>My work at PCL is confidential. <span>These are personal projects, shown with made-up data, so you can look as closely as you like.</span></p></section>
 
-<section class="scene pink" id="closedesk"><div class="in">
-  <div class="head">
-    <div><p class="prod">CloseDesk</p><h2>A fake CFO asks to move $48,500. CloseDesk says call first.</h2></div>
-    <p class="big">CloseDesk turns a full Outlook inbox into one short page each morning: what needs you, what to know, what's filed. In this made-up inbox, a message from the “CFO Office” changes a vendor's wire details. CloseDesk holds it and tells you to pick up the phone.</p>
-  </div>
-  <div class="picks" role="group" aria-label="CloseDesk screens" data-picks="cd">
-    <button type="button" aria-pressed="true" data-src="assets/closedesk-today.webp" data-cap="Thirteen of nineteen emails need a person today. The suspicious one is at the top." data-alt="CloseDesk Today page: a ranked list of 13 emails with a red warning not to process a wire change">Today</button>
-    <button type="button" aria-pressed="false" data-src="assets/closedesk-fraud.webp" data-cap="Every hold shows its score and its reasons, so you can disagree with it." data-alt="CloseDesk Fraud check page: one email held with a score of 87 and one marked caution">Fraud check</button>
-    <button type="button" aria-pressed="false" data-src="assets/closedesk-bills.webp" data-cap="The same $12,850 invoice arrived twice. It is counted once." data-alt="CloseDesk Bills to pay page: $14,830 in two bills, with a duplicate crossed out">Bills to pay</button>
-    <button type="button" aria-pressed="false" data-src="assets/closedesk-monthend.webp" data-cap="Approvals and questions still open at month-end, gathered from the mail." data-alt="CloseDesk Month-end page listing approvals and unanswered questions">Month-end</button>
-  </div>
-  <div class="window rise" tabindex="0" role="group" aria-label="CloseDesk screen"><img id="cd-img" src="assets/closedesk-today.webp" width="2000" height="1250" alt="CloseDesk Today page: a ranked list of 13 emails with a red warning not to process a wire change"></div>
-  <p class="swipe">Swipe the picture sideways to see the rest.</p>
-  <p class="capt" id="cd-cap" aria-live="polite">Thirteen of nineteen emails need a person today. The suspicious one is at the top.</p>
-  <div class="facts">
-    <div><h3>It can only read</h3><p>CloseDesk never sends, moves or deletes your mail. A test fails if anyone adds code that could.</p></div>
-    <div><h3>AI never sees held mail</h3><p>Email held as possible payment fraud is designed never to reach the AI model, sender and subject included.</p></div>
-    <div><h3>15,000+ automated tests</h3><p>Run on Windows, Mac and Linux, right down to the icon you double-click to start it.</p></div>
-  </div>
-  <div class="acts"><a class="btn solid" href="https://github.com/MNabikhel/outlook-email">View CloseDesk on GitHub</a></div>
-</div></section>
-
-<section class="scene canary" id="apcoder"><div class="in">
-  <div class="head">
-    <div><p class="prod">AP Coder</p><h2>Every invoice line gets an account, a tax check and a reason.</h2></div>
-    <p class="big">AP Coder reads supplier invoices on your own computer, suggests the general ledger account from how that supplier was coded before, and checks GST, HST, PST and QST. When it isn't sure, it asks. It's still in development and not in use yet.</p>
-  </div>
-  <div class="window rise solo" tabindex="0" role="group" aria-label="AP Coder screen"><picture><source media="(max-width:640px)" srcset="assets/apcoder-lines.webp" width="1520" height="733"><img src="assets/apcoder-review.webp" width="2000" height="1250" loading="lazy" alt="AP Coder review screen: a Quebec software invoice beside its two coded lines, with GST and QST checked against the printed amounts"></picture></div>
-  <p class="swipe">Swipe the picture sideways to see the rest.</p>
-  <p class="capt">A made-up Quebec invoice, supplier and chart of accounts. Account numbers are shortened for this picture. Both taxes are recalculated and matched to the printed amounts. Approving over an error takes a written reason.</p>
-</div></section>
-
-<section class="scene ink on-dark" id="aether"><div class="in">
-  <div class="head">
-    <div><p class="prod">Aether</p><h2>An AI agent tried to spend $6,400. The rulebook said no.</h2></div>
-    <p class="big">If software is going to buy things, it needs the same controls as people. Aether checks every purchase an AI agent attempts against 120 fixed rules, and no AI gets a vote. This is one run of its demo, with simulated roles and money.</p>
-  </div>
-  <ol class="log">
-    <li class="no"><div><span class="r">Refused</span><b>The agent orders $6,400 of computing time</b></div><p>Its limit is $5,000 per item. Nothing is paid.</p></li>
-    <li class="wait"><div><span class="r">Paused</span><b>The human role grants a one-time permission</b></div><p>The amount is still above the automatic limit, so the treasury agent has to sign.</p></li>
-    <li class="yes"><div><span class="r">Approved</span><b>The treasury agent signs, and the rules run again</b></div><p>Approval waives the threshold. The other limits still apply.</p></li>
-    <li class="yes"><div><span class="r">Paid</span><b>Money leaves escrow and a receipt is written</b></div><p>The receipt points back to the exact permission that allowed it.</p></li>
-  </ol>
-  <div class="facts">
-    <div><h3>A ledger that balances</h3><p>Double-entry books, kept in whole cents, with a chained audit log and a built-in check.</p></div>
-    <div><h3>A kill switch, tested first</h3><p>An agent can't reach full autonomy until its off switch has been shown to work.</p></div>
-    <div><h3>1,348 automated tests</h3><p>Agents connect over MCP or plain HTTP.</p></div>
-  </div>
-  <div class="acts"><a class="btn solid" href="https://github.com/MNabikhel/AGENTICFINANCE">View Aether on GitHub</a></div>
-</div></section>
-
-<section class="scene black on-dark" id="glasses"><div class="in">
-  <div class="head">
-    <div><p class="prod">CanUEven</p><h2>Say it. See it on your glasses.</h2></div>
-    <p class="big">An AI assistant for Even Realities G2 smart glasses that runs on your own computer instead of in the cloud. Choose something to say.</p>
-  </div>
-  <div class="lens">
-    <div class="say" role="group" aria-label="Things to say">
+<section class="sec" id="glasses">
+  <div class="intro"><p class="prod">CanUEven</p><h2>Ask out loud. Read it in the lens.</h2>
+  <p class="big">An AI assistant for Even Realities G2 smart glasses that runs on your own computer instead of in the cloud.</p></div>
+  <div class="lens"><img id="lens-img" src="assets/glasses-meeting.webp" width="1164" height="575" alt="Glasses display: Coffee with Priya in 24 minutes, 10:30 to 11:00 at Corner Café, then free for an hour"></div>
+  <p id="lens-say" class="vh" aria-live="polite"></p>
+  <div class="say" role="group" aria-label="Things to say">
       <button type="button" aria-pressed="true" data-src="assets/glasses-meeting.webp" data-alt="Glasses display: Coffee with Priya in 24 minutes, 10:30 to 11:00 at Corner Café, then free for an hour">“Open Next Meeting”</button>
       <button type="button" aria-pressed="false" data-src="assets/glasses-timer.webp" data-alt="Glasses display: a ten minute timer with 9:55 left">“Set a timer for ten minutes”</button>
       <button type="button" aria-pressed="false" data-src="assets/glasses-rain.webp" data-alt="Glasses display: a diagram of the water cycle, on the evaporation step">“How does rain form?”</button>
       <button type="button" aria-pressed="false" data-src="assets/glasses-free.webp" data-alt="Glasses display: free times today at 12:30, tomorrow at 9:00 and Friday at 9:00">“When can we meet?”</button>
       <button type="button" aria-pressed="false" data-src="assets/glasses-thanks.webp" data-alt="Glasses display: the Chinese characters for thank you, with pronunciation">“How do you write thank you in Chinese?”</button>
     </div>
-    <div class="display"><img id="lens-img" src="assets/glasses-meeting.webp" width="1164" height="575" alt="Glasses display: Coffee with Priya in 24 minutes, 10:30 to 11:00 at Corner Café, then free for an hour"><p id="lens-say" class="vh" aria-live="polite"></p></div>
-  </div>
   <div class="facts">
     <div><h3>28 apps included</h3><p>Or describe a new one, and the AI tries to build it for you.</p></div>
-    <div><h3>Private by default</h3><p>By default, speech and answers are processed on your computer. Cloud AI is there only if you choose it. Sound still passes through Even's own phone app.</p></div>
+    <div><h3>Private by default</h3><p>Speech and answers are processed on your computer. Cloud AI is there only if you choose it. Sound still passes through Even's own phone app.</p></div>
     <div><h3>Still a beta</h3><p>These are simulated displays. It hasn't been tried on a real pair of glasses yet.</p></div>
   </div>
-  <div class="acts"><a class="btn solid" href="https://github.com/MNabikhel/CanUEven">View CanUEven on GitHub</a></div>
-</div></section>
+  <div class="acts"><a class="btn" href="https://github.com/MNabikhel/CanUEven">View CanUEven on GitHub</a></div>
+</section>
 
-<section class="scene" id="northgate"><div class="in">
-  <div class="head">
-    <div><p class="prod">Northgate</p><h2>Eight projects, $371M, and three that need a phone call.</h2></div>
-    <div><p class="big">A Power BI dashboard for a contractor I made up. It finds a job that is 88% complete and earning 2%, another $8.8M behind on billing, and a single $3.2M change order nobody has approved.</p>
-    <div class="acts"><a class="btn solid" href="northgate.html">Read the case study</a><a class="btn line" href="northgate.html#lab">Try the calculator</a></div></div>
+<section class="sec" id="closedesk">
+  <div class="intro"><p class="prod">CloseDesk</p><h2>A fake CFO wants $48,500. CloseDesk says call first.</h2>
+  <p class="big">It turns a full Outlook inbox into one short page each morning, and holds the emails that look like payment fraud.</p></div>
+  <div class="story">
+    <div class="view"><div class="screen" id="cd">
+      <img class="on" src="assets/closedesk-today.webp" width="1990" height="1200" loading="lazy" alt="CloseDesk Today page: thirteen emails need a person, with the suspicious payment change at the top">
+      <img src="assets/closedesk-fraud.webp" width="1990" height="1200" loading="lazy" alt="CloseDesk Fraud check page: one email held with a score of 87, and one to double-check">
+      <img src="assets/closedesk-bills.webp" width="1990" height="1200" loading="lazy" alt="CloseDesk Bills to pay page: two bills totalling $14,830, with a duplicate invoice counted once">
+    </div></div>
+    <ol class="beats" id="beats">
+      <li class="on"><h3>Nineteen emails become thirteen decisions.</h3><p>What needs you, what's worth knowing and what's already filed.</p></li>
+      <li><h3>The wire change is held.</h3><p>It's designed never to reach the AI model. CloseDesk tells you to pick up the phone.</p></li>
+      <li><h3>The same bill, twice, is counted once.</h3><p>Bills are listed by the day they're due. The second copy is struck out.</p></li>
+    </ol>
   </div>
-  <div class="duo">
-    <a class="window" href="northgate.html#report"><img src="assets/northgate-overview.webp" width="2075" height="1200" loading="lazy" alt="Northgate portfolio overview: work-in-progress schedule for eight projects with one flagged red"></a>
-    <a class="window" href="northgate.html#report"><img src="assets/northgate-deepdive.webp" width="2075" height="1200" loading="lazy" alt="Northgate project page: cumulative cost curve, cost mix and change orders"></a>
+  <div class="facts">
+    <div><h3>It can only read</h3><p>CloseDesk never sends, moves or deletes your mail. A test fails if anyone adds code that could.</p></div>
+    <div><h3>It stays on your laptop</h3><p>A local AI model is optional. Nothing about your mail leaves the computer.</p></div>
+    <div><h3>15,000+ automated tests</h3><p>Run on Windows, Mac and Linux, right down to the icon you double-click to start it.</p></div>
   </div>
+  <div class="acts"><a class="btn" href="https://github.com/MNabikhel/outlook-email">View CloseDesk on GitHub</a></div>
+</section>
+
+<section class="sec" id="aether">
+  <div class="intro"><p class="prod">Aether</p><h2>An AI agent tries to spend $6,400.</h2>
+  <p class="big">If software is going to buy things, it needs the same controls as people. Aether checks every purchase against 120 fixed rules, and no AI gets a vote.</p></div>
+  <ol class="run" id="run">
+    <li class="no"><b>Refused</b><p>The agent orders $6,400 of computing time. Its limit is $5,000 per item.</p></li>
+    <li class="wait"><b>Paused</b><p>The human role grants a one-time permission. It's still above the automatic limit.</p></li>
+    <li class="yes"><b>Approved</b><p>The treasury agent signs, and all the rules run again.</p></li>
+    <li class="yes"><b>Paid</b><p>Money leaves escrow. The receipt points to the exact permission that allowed it.</p></li>
+  </ol>
+  <p class="fine">One run of its demo, with simulated roles and money. Backed by 1,348 automated tests.</p>
+  <div class="acts"><a class="btn" href="https://github.com/MNabikhel/AGENTICFINANCE">View Aether on GitHub</a></div>
+</section>
+
+<section class="sec" id="northgate">
+  <div class="intro"><p class="prod">Northgate</p><h2>Eight projects, $371M, and three that need a phone call.</h2>
+  <p class="big">A Power BI dashboard for a contractor I made up. It finds a job that is 88% complete and earning 2%, another $8.8M behind on billing, and a single $3.2M change order nobody has approved.</p></div>
+  <div class="pair">
+    <a class="screen" href="northgate.html#report"><img src="assets/northgate-overview.webp" width="2075" height="1200" loading="lazy" alt="Northgate portfolio overview: work-in-progress schedule for eight projects with one flagged red"></a>
+    <a class="screen" href="northgate.html#report"><img src="assets/northgate-deepdive.webp" width="2075" height="1200" loading="lazy" alt="Northgate project page: cumulative cost curve, cost mix and change orders"></a>
+  </div>
+  <div class="acts"><a class="btn" href="northgate.html">Read the case study</a><a class="btn quiet" href="northgate.html#lab">Try the calculator</a></div>
   <div class="also">
-    <article><h3>Canadian Finance Tracker</h3><p>An Excel workbook that sorts bank and credit card exports into categories and shows a household where its money went. It has layouts for 14 Canadian institutions and 163 automated tests. Macros are tested in LibreOffice, not yet confirmed in Excel.</p><a class="txt" href="https://github.com/MNabikhel/Personal-Finance-Tracker-for-Canadians">View the tracker on GitHub</a></article>
-    <article><h3>Agent Relay</h3><p>A small open-source starter that lets one AI assistant hand work to another. Only the assistant that was asked can answer, and repeating a request doesn't create a second job. It's a local prototype.</p><a class="txt" href="https://github.com/MNabikhel/agent-relay">View Agent Relay on GitHub</a></article>
+    <a href="https://github.com/MNabikhel/Personal-Finance-Tracker-for-Canadians"><h3>Canadian Finance Tracker</h3><p>An Excel workbook that sorts bank and card exports from 14 Canadian institutions. Macros are tested in LibreOffice, not yet confirmed in Excel.</p></a>
+    <a href="https://github.com/MNabikhel/agent-relay"><h3>Agent Relay</h3><p>A small open-source prototype that lets one AI assistant hand work to another and get the result back.</p></a>
   </div>
-</div></section>
+</section>
 
-<section class="scene pale" id="job"><div class="in">
-  <div class="head">
-    <h2>On the job, the hours came back.</h2>
-    <p class="big">Before PCL I was an Associate Accountant at CB&amp;I, handling general accounting for its Canadian division. I automated the parts that repeated.</p>
-  </div>
+<section class="sec" id="career">
+  <div class="intro"><h2>On the job, the hours came back.</h2>
+  <p class="big">Before PCL I was an Associate Accountant at CB&amp;I, handling general accounting for its Canadian division. I automated the parts that repeated.</p></div>
   <ul class="jobs">
-    <li><div class="t"><del>Several hours</del><span>10 minutes</span></div><div><h3>Monthly overhead report</h3><p>A company-wide report, automated with VBA.</p></div></li>
-    <li><div class="t"><del>An hour each</del><span>5 minutes</span></div><div><h3>Payroll reports for client jobs</h3><p>Weekly and monthly, start to finish. The hour is my estimate of doing one by hand.</p></div></li>
-    <li><div class="t"><del>Weeks</del><span>Hours</span></div><div><h3>Cash collection forecasts</h3><p>A manual workbook became a dashboard that shows whether past forecasts were right.</p></div></li>
-    <li><div class="t"><del>By hand</del><span>208 hours saved</span></div><div><h3>Store menus, in an earlier retail role</h3><p>A Python script made every location's menus. The saving was about 208 hours of work a year.</p></div></li>
+    <li><p class="t"><del>Several hours</del> <strong>10 minutes</strong></p><div><h3>Monthly overhead report</h3><p>A company-wide report, automated with VBA.</p></div></li>
+    <li><p class="t"><del>An hour each</del> <strong>5 minutes</strong></p><div><h3>Payroll reports for client jobs</h3><p>Weekly and monthly, start to finish. The hour is my estimate of doing one by hand.</p></div></li>
+    <li><p class="t"><del>Weeks</del> <strong>Hours</strong></p><div><h3>Cash collection forecasts</h3><p>A manual workbook became a dashboard that shows whether past forecasts were right.</p></div></li>
+    <li><p class="t"><del>By hand</del> <strong>208 hours saved</strong></p><div><h3>Store menus, in an earlier retail role</h3><p>A Python script made every location's menus. The saving was about 208 hours of work a year.</p></div></li>
   </ul>
-  <p class="more-job">At CB&amp;I I also built an invoice generator, a journal entry workbook that pastes cleanly into JD Edwards, an executive summary in Power BI, and automatic email delivery for reports and billing. The day job was month-end entries, intercompany accruals, payables, receivables, fixed assets and reconciliations.</p>
-</div></section>
+  <div class="cols">
+    <div><h3>What I work with</h3><p>Power BI, DAX, Excel VBA, Python, SQL, Microsoft Copilot and JD Edwards. On my own projects, Claude and local models.</p></div>
+    <div><h3>Bachelor of Commerce, Finance</h3><p>University of Alberta, 2020 to 2024</p></div>
+    <div><h3>First place, U of A Investor Club</h3><p>Portfolio competition, 15% return over six months, 2022–2023</p></div>
+    <div><h3>Claude 101 and AI Fluency</h3><p>Anthropic, 2026</p></div>
+  </div>
+</section>
 
-<section class="scene"><div class="in cols">
-  <div class="how"><h2>How I work with AI</h2>
-    <p class="big">I treat it like a fast junior who never gets tired and is sometimes wrong. I decide what correct means, it drafts, and nothing counts until it's checked.</p>
-    <p class="big">On my own projects I use Claude and local models. The rest of my toolkit is Power BI, DAX, Excel VBA, Python, SQL, Microsoft Copilot and JD Edwards.</p>
-  </div>
-  <div><h2>Background</h2>
-    <ul class="cv">
-      <li><b>Bachelor of Commerce, Finance</b>University of Alberta, 2020 to 2024</li>
-      <li><b>First place, U of A Investor Club</b>Portfolio competition, 15% return over six months, 2022–2023</li>
-      <li><b>Claude 101 and AI Fluency</b>Anthropic, 2026</li>
-      <li><b>Investing in Cryptocurrencies: Fundamentals &amp; Risks</b>Alberta Securities Commission</li>
-      <li><b>QuickBooks Bootcamp</b>RBC Future Launch</li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="scene blue on-dark contact" id="contact"><div class="in">
-  <div><h2>Let's talk.</h2>
-    <p class="big">Have a question about anything here, or want to compare notes on finance and AI? Write to me.</p>
-    <div class="acts"><a class="btn solid" href="mailto:Nabikhel@ualberta.ca">Nabikhel@ualberta.ca</a><a class="btn line" href="https://linkedin.com/in/Nabikhel">LinkedIn</a><a class="btn line" href="https://github.com/MNabikhel">GitHub</a></div>
-  </div>
-  <div class="face"><img src="headshot.jpg" width="420" height="420" loading="lazy" alt="Muntaz Nabikhel"></div>
-</div></section>
+<section class="end" id="contact">
+  <h2>Let's talk.</h2>
+  <p class="big">Want to compare notes on finance and AI? Write to me.</p>
+  <div><a class="btn" href="mailto:Nabikhel@ualberta.ca">Nabikhel@ualberta.ca</a><a class="btn quiet" href="https://linkedin.com/in/Nabikhel">LinkedIn</a><a class="btn quiet" href="https://github.com/MNabikhel">GitHub</a></div>
+</section>
 </main>
-<footer><div class="in"><span>© 2026 Muntaz Nabikhel, Edmonton</span><span>Designed and built with Claude</span></div></footer>
 
 <script>
 (function(){
-  var $=function(s,r){return (r||document).querySelector(s)}, all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var $=function(s){ return document.querySelector(s); }, all=function(s){ return [].slice.call(document.querySelectorAll(s)); };
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm) document.documentElement.classList.add('move');
 
-  // navigation
-  var nav=$('#nav'), burger=$('#burger'), hero=$('#top');
-  function bar(){ nav.classList.toggle('solid', scrollY>(innerWidth<=1020?16:hero.offsetHeight-68)); }
-  addEventListener('scroll',bar,{passive:true}); addEventListener('resize',bar); bar();
-  function menu(o){ nav.classList.toggle('open',o); burger.setAttribute('aria-expanded',o); burger.textContent=o?'Close':'Menu'; }
-  burger.addEventListener('click',function(){ menu(!nav.classList.contains('open')); });
-  all('#links a').forEach(function(a){ a.addEventListener('click',function(){ menu(false); }); });
-  addEventListener('keydown',function(e){ if(e.key==='Escape'&&nav.classList.contains('open')){ menu(false); burger.focus(); } });
-  var here=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) all('#links a').forEach(function(a){ if(a.hash==='#'+e.target.id) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); }); },{rootMargin:'-45% 0px -50% 0px'});
-  all('section[id],header[id]').forEach(function(s){ here.observe(s); });
+  /* opening film: scroll position picks the frame */
+  var film=$('#top'), cv=$('#film'), cx=cv.getContext('2d'), c1=$('#c1'), c2=$('#c2'), dim=$('#dim'), nav=$('#nav');
+  var set, N, frames, now=0, want=0, ticking=false;
+  function clamp(v){ return Math.max(0,Math.min(1,v)); }
+  function pick(){
+    var s=innerWidth/innerHeight<.8?'m':'d'; if(s===set) return;
+    set=s; N=s==='m'?46:68; frames=[]; var order=[], seen={};
+    [12,6,3,1].forEach(function(k){ for(var i=0;i<N;i+=k) if(!seen[i]){ seen[i]=1; order.push(i); } });
+    var mine=frames, next=0;
+    function load(){ if(next>=order.length||mine!==frames) return; var i=order[next++], im=new Image(); im.onload=function(){ (im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){ mine[i]=im; if(mine===frames) draw(); load(); }); }; im.onerror=load; im.src='assets/film/'+set+'/'+('00'+i).slice(-3)+'.webp'; }
+    for(var j=0;j<6;j++) load();
+  }
+  function size(){ var d=Math.min(devicePixelRatio||1,2); cv.width=cv.clientWidth*d; cv.height=cv.clientHeight*d; pick(); draw(); }
+  function draw(){
+    var i=Math.round(now*(N-1)), im; for(var k=0;k<N&&!im;k++) im=frames[i-k]||frames[i+k]; if(!im) return;
+    var s=Math.max(cv.width/im.width,cv.height/im.height), w=im.width*s, h=im.height*s; cx.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);
+  }
+  function words(){
+    var p=want; c1.style.opacity=clamp(1-(p-.04)/.12); c1.style.transform='translateY('+(-p*160)+'px)'; c1.style.visibility=p>.17?'hidden':'';
+    var a=clamp((p-.22)/.08)*clamp(1-(p-.46)/.08); c2.style.opacity=a; c2.style.visibility=a?'':'hidden';
+    dim.style.opacity=clamp((p-.93)/.07);
+  }
+  function tick(){ now+=(clamp(want/.86)-now)*.16; draw(); if(Math.abs(clamp(want/.86)-now)>.0008) requestAnimationFrame(tick); else ticking=false; }
+  function scroll(){ nav.classList.toggle('solid',scrollY>film.offsetHeight-innerHeight*.6); if(calm) return; want=clamp(scrollY/(film.offsetHeight-innerHeight)); words(); if(!ticking){ ticking=true; requestAnimationFrame(tick); } }
+  if(!calm){ size(); addEventListener('resize',size); } addEventListener('scroll',scroll,{passive:true}); scroll();
 
-  // pick a button, change a picture
-  function picker(btns,img,cap){
-    btns.forEach(function(b){ b.addEventListener('click',function(){
-      btns.forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
-      img.style.opacity=.35; var next=new Image(); next.src=b.dataset.src;
-      var show=function(){ if(b.getAttribute('aria-pressed')!=='true') return; img.style.opacity=''; img.src=b.dataset.src; img.alt=b.dataset.alt; img.parentNode.scrollLeft=0; if(cap) cap.textContent=b.dataset.cap||b.dataset.alt; if(!calm&&img.animate) img.animate([{opacity:.2},{opacity:1}],{duration:260,easing:'ease-out'}); };
-      next.decode ? next.decode().then(show,show) : show();
-    }); });
-  }
-  function warm(btns,img){ var o=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ o.disconnect(); btns.forEach(function(b){ new Image().src=b.dataset.src; }); } },{rootMargin:'600px'}); o.observe(img); }
-  warm(all('[data-picks=cd] button'),$('#cd-img')); warm(all('.say button'),$('#lens-img'));
-  picker(all('[data-picks=cd] button'),$('#cd-img'),$('#cd-cap'));
-  picker(all('.say button'),$('#lens-img'),$('#lens-say'));
-
-  // the invoice
-  var stack=$('#stack'), plies=all('.ply'), white=$('[data-ply=white]'), copies=$('#copies'), verdict=$('#verdict'), ask=verdict.innerHTML, opened=new Date(), timers=[], auto;
-  function clock(d){ return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}); }
-  function read(){
-    timers.forEach(clearTimeout); timers=[]; opened=new Date();
-    if(calm) return;
-    white.classList.add('seq'); [1,2,3,4].forEach(function(n){ white.classList.remove('s'+n); timers.push(setTimeout(function(){ white.classList.add('s'+n); }, 350+n*330)); });
-  }
-  function show(name,move){
-    var order=['white','canary','pink'], at=order.indexOf(name), front=$('.ply[data-pos="0"]');
-    plies.forEach(function(p){ if(p.dataset.ply===name) p.classList.remove('tear'); });
-    if(front.dataset.ply!==name && !calm){ front.classList.add('tear'); front.addEventListener('animationend',function f(){ front.classList.remove('tear'); front.removeEventListener('animationend',f); }); }
-    order.forEach(function(n,i){ var p=$('[data-ply='+n+']'), pos=(i-at+3)%3; p.dataset.pos=pos; p.inert=pos!==0; });
-    all('button',copies).forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.show===name); });
-    if(move) $('[data-ply='+name+']').focus({preventScroll:true});
-    if(copies.classList.contains('on') && stack.getBoundingClientRect().top<68) stack.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});
-  }
-  function decide(act,byKey){
-    var now=new Date(), ok=act==='approve';
-    $('#choices').style.visibility='hidden';
-    if(ok){ $('#pst').innerHTML='<del>PST 7%</del><del>1,207.50</del>'; $('#total').textContent='18,112.50'; }
-    verdict.innerHTML= ok ? '<b class="ok">Approved by you.</b> $18,112.50 is ready to pay. The supplier note and audit trail are on the other copies.'
-                          : '<b>On hold.</b> Nothing gets paid until the supplier answers. The note and audit trail are on the other copies.';
-    $('#supplier').innerHTML= ok ? '<p>Hello, we approved invoice PS-4471 for $18,112.50.</p><p>We left out the PST of $1,207.50 because the goods were delivered in Alberta, which has no provincial sales tax. Please send a corrected invoice for our files.</p><p>Drafted for you. Nothing is sent until you send it.</p>'
-                                 : '<p>Hello, invoice PS-4471 is on hold.</p><p>It charges PST of $1,207.50, but the goods were delivered in Alberta, which has no provincial sales tax. Please send a corrected invoice and we will process it.</p><p>Drafted for you. Nothing is sent until you send it.</p>';
-    var rows=[[opened,'Invoice read. Three lines coded.'],[opened,'GST recalculated: 862.50, matches.'],[opened,'PST questioned: delivered in Alberta.'],[now, ok?'You approved 18,112.50 without PST.':'You put the invoice on hold.']];
-    $('#trail').innerHTML=rows.map(function(r){ return '<li><span>'+clock(r[0])+'</span><span>'+r[1]+'</span></li>'; }).join('');
-    copies.classList.add('on'); white.focus({preventScroll:true});
-    clearTimeout(auto); if(!calm&&!byKey) auto=setTimeout(function(){ show('pink', white.contains(document.activeElement)); },1500);
-  }
-  all('#choices button').forEach(function(b){ b.addEventListener('click',function(e){ decide(b.dataset.act, e.detail===0); }); });
-  all('button',copies).forEach(function(b){ b.addEventListener('click',function(){ clearTimeout(auto); show(b.dataset.show,true); }); });
-  $('#again').addEventListener('click',function(){
-    clearTimeout(auto); $('#choices').style.visibility=''; $('#pst').innerHTML='<span>PST 7%</span><span>1,207.50</span>'; $('#total').textContent='19,320.00'; verdict.innerHTML=ask; copies.classList.remove('on'); show('white',true); read();
-  });
-  plies.forEach(function(p){ p.inert=p.dataset.pos!=='0'; });
-  read();
+  /* glasses: choose something to say */
+  var img=$('#lens-img'), say=all('.say button'), turn=0;
+  say.forEach(function(b){ b.addEventListener('click',function(){
+    var mine=++turn, n=new Image(); say.forEach(function(x){ x.setAttribute('aria-pressed',x===b); });
+    img.style.opacity=0; n.onload=n.onerror=function(){ setTimeout(function(){ if(mine!==turn) return; img.src=b.dataset.src; img.alt=b.dataset.alt; img.style.opacity=''; $('#lens-say').textContent=b.dataset.alt; },180); }; n.src=b.dataset.src;
+  }); });
+  /* CloseDesk: the beat in view picks the screen */
+  var beats=all('#beats li'), shots=all('#cd img');
+  function beat(i){ beats.forEach(function(b,k){ b.classList.toggle('on',k===i); }); shots.forEach(function(s,k){ s.classList.toggle('on',k===i); }); }
+  var bo=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) beat(beats.indexOf(e.target)); }); },{rootMargin:'-50% 0px -45% 0px'}); beats.forEach(function(b){ bo.observe(b); });
+  /* Aether: the run plays once when it is reached */
+  var ro=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ ro.disconnect(); $('#run').classList.add('play'); } },{threshold:.4}); ro.observe($('#run'));
 })();
 </script>
 </body>
