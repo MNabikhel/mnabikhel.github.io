@@ -13,7 +13,7 @@
       halo=$('.op-halo'), caps=$$('.op-cap'), others=$$('.op-cos .op-row:not(.pend)');
 
   /* the places, in screens */
-  var T={full:.5, go:.54, seat:.92, nightA:.88, nightB:1.08, a1:1.34, b1:1.48, a2:1.94, b2:2.1, a3:2.34, b3:2.54, end:2.88};
+  var T={full:.5, go:.52, seat:.9, nightA:.86, nightB:1.06, a1:1.31, b1:1.45, a2:1.89, b2:2.05, a3:2.28, b3:2.48, end:2.8};
   var LEN;
 
   function clamp(x){ return x<0?0:x>1?1:x; }
@@ -158,13 +158,14 @@
 
   /* a new window size: choose scene or still page again, and stay at the same place of the story.
      A phone's address bar changes only the height; that is not a new size. */
-  var lastW=innerWidth, lastH=innerHeight, was=0;
+  var lastW=innerWidth, lastH=innerHeight, was=0, kept=null;
   addEventListener('scroll',function(){ if(innerWidth===lastW) was=scrollY; },{passive:true});
   function resized(){
     var w=innerWidth, h=innerHeight;
     if(w===lastW && (h===lastH || w<=820 && matchMedia('(pointer:coarse)').matches)) return;
     lastW=w; lastH=h;
     var p=on?Math.max(0,(was-y0)/VH):Math.max(0,(scrollY-op.offsetTop)/op.offsetHeight*LEN), fits=opFits();
+    if(on) kept={p:p}; else if(kept && Math.abs(was-kept.y)<4) p=kept.p;     // turned and turned back: the exact place again
     if(fits!==on) mode(fits);
     if(on) measure();
     if(p>.02 && p<LEN-.2){
@@ -172,7 +173,7 @@
       scrollTo(0,op.offsetTop+(on?p*VH:p/LEN*op.offsetHeight));
       root.style.scrollBehavior='';
     }
-    was=scrollY; settle();
+    was=scrollY; if(kept && !on) kept.y=was; settle();
   }
   addEventListener('resize',resized);
   /* paper gets the still page */
