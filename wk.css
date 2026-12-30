@@ -137,14 +137,14 @@
 .wk-hello .btn-outline-light{border-color:rgba(255,255,255,.25);color:#fff}
 .wk-hello .btn-outline-light:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .wk-links{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.wk-face{width:clamp(280px,29vw,350px);height:clamp(340px,34vw,410px);margin:56px 0 56px 56px;object-fit:cover;object-position:88% 50%;border-radius:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+.wk-face{width:clamp(250px,21.5vw,300px);height:auto;aspect-ratio:300/420;margin:56px 0 56px 56px;object-fit:cover;object-position:100% 50%;border-radius:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)} /* this crop leaves the guests behind out of the picture */
 .wk-hello-t{padding:clamp(40px,3.9vw,56px) clamp(40px,5vw,72px);align-self:center}
 .wk-hello .lead{color:#a9bbd3;max-width:540px}
 
 @media(max-width:820px){
   .wk-certs{grid-template-columns:1fr 1fr;gap:18px 20px}
   .wk-hello{grid-template-columns:minmax(0,1fr)}
-  .wk-face{width:calc(100% - 52px);max-width:340px;height:auto;aspect-ratio:10/11;margin:26px 0 0 26px}
+  .wk-face{width:calc(100% - 52px);max-width:300px;margin:26px 0 0 26px}
   .wk-hello-t{padding:32px 26px 38px}
 }
 @media(max-width:700px){
