@@ -8,6 +8,7 @@
    ============================================================ */
 
 .op{position:relative}
+.op,.op-mark{overflow-anchor:none}
 .op-mark{position:absolute;left:0;width:1px;pointer-events:none}
 
 /* ---------- the dashboard: every size is a multiple of --u ---------- */
@@ -147,9 +148,12 @@
 .op-end h2{font-size:clamp(40px,5.2vw,80px);letter-spacing:-.04em;line-height:1}
 .op-end .cine-actions{margin-top:34px}
 .op-files{margin-top:26px;font-size:15px;color:#93a4bb}
-.op-files a{display:inline-block;padding:10px 0;margin-left:10px;color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
+.op-files a{display:inline-flex;align-items:center;min-height:44px;margin-left:10px;color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
+@media(max-width:820px){.op .status{font-size:12px}}
 .op-files a:hover{text-decoration-color:#fff}
 .op-files a+a{margin-left:18px}
+.op-files a{white-space:nowrap}
+@media(max-width:560px){.op-files span{display:block}.op-files a{margin-left:0}.op-files a+a{margin-left:16px}.op-files{font-size:14px}}
 .op-north :focus-visible{outline-color:var(--sky)}
 
 /* ============================================================
@@ -196,7 +200,7 @@
 .op-live .op-find{width:min(31vw,500px)}
 .op-live .op-find.r{left:auto;right:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)))}
 .op-live .op-in{transform:translateY(-50%)}
-.op-live .op-find h3{font-size:clamp(34px,4vw,64px);line-height:1.04;letter-spacing:-.035em}
+.op-live .op-find h3{font-size:clamp(34px,min(4vw,7vh),64px);line-height:1.04;letter-spacing:-.035em}
 .op-live .op-find p{font-size:clamp(16px,1.3vw,20px);margin-top:22px;text-wrap:balance}
 .op-live .op-finds{display:block;margin:0}
 .op-live .op-scrim{display:none}
@@ -217,7 +221,7 @@
   .op-live .op-find{z-index:6}
   .op-live .op-head,.op-live .op-end{top:86px;bottom:auto}
   .op-live .op-head .btn{margin-top:20px}
-  .op-live .op-head .eyebrow{font-size:11px;letter-spacing:.06em;margin-bottom:12px}
+  .op-live .op-head .eyebrow{font-size:12px;letter-spacing:.02em;margin-bottom:12px}
   .op-live .op-head h2{margin-bottom:14px;font-size:36px}
   .op-live .op-in{transform:none}
   .op-live .op-find h3{font-size:clamp(34px,10vw,52px)}
@@ -248,3 +252,4 @@
 .nav.op-dark .nav-toggle{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
 .nav.op-dark .nav-toggle span,.nav.op-dark .nav-toggle span::before,.nav.op-dark .nav-toggle span::after{background:#fff}
 .nav.op-dark.open .nav-toggle span{background:transparent}
+@media print{.nav{position:static}}

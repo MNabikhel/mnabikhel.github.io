@@ -58,12 +58,16 @@
       // the sentences stand on the page's own margins; the dashboard takes the room beside them
       var gap=Math.max(32,VW*.03), L=finds[0].offsetLeft+finds[0].offsetWidth+gap, R=finds[1].offsetLeft-gap, pad=w.x;
       var s1=(VW*.985-L)/(w.w+pad), s2=Math.min(R*.93/(b.w+pad),VH*.8/b.h);
-      // the coloured words and the lit bar share one line, at 58% of the height
-      var line=Math.max(VH*.58,top+(fl.cy-w.y)*s1+6), big=box($('.op-row.big')), pend=box($('.op-row.pend'));
-      finds.forEach(function(e){ var m=e.querySelector('em'); e.style.top=(line-(m.offsetTop+m.offsetHeight-lineH(m)/2)+e.offsetHeight/2).toFixed(1)+'px'; });
-      P.p1=pose(0,fl.cy,L,line,s1);
-      P.p2=pose(W,big.cy,R,line,s2);
-      P.p3=pose(W,pend.cy,R,line,s2);
+      // the coloured words and the lit bar share one line, at 58% of the height; the sentence always ends inside the window
+      var big=box($('.op-row.big')), pend=box($('.op-row.pend'));
+      var line=finds.map(function(e,i){
+        var m=e.querySelector('em'), at=m.offsetTop+m.offsetHeight-lineH(m)/2, l=i?VH*.58:Math.max(VH*.58,top+(fl.cy-w.y)*s1+6);
+        l=Math.min(l,VH-30-(e.offsetHeight-at));
+        e.style.top=(l-at+e.offsetHeight/2).toFixed(1)+'px'; return l;
+      });
+      P.p1=pose(0,fl.cy,L,line[0],s1);
+      P.p2=pose(W,big.cy,R,line[1],s2);
+      P.p3=pose(W,pend.cy,R,line[2],s2);
       P.end=P.night;
     }
     marks();
@@ -186,6 +190,14 @@
     was=scrollY; settle();
   }
   addEventListener('resize',resized);
+  /* paper gets the still page */
+  var held=-1;
+  addEventListener('beforeprint',function(){ if(on){ held=place(); mode(false); } });
+  addEventListener('afterprint',function(){
+    if(held<0) return;
+    var p=held; held=-1; mode(opFits()); settle();
+    root.style.scrollBehavior='auto'; scrollTo(0,op.offsetTop+p*VH); root.style.scrollBehavior=''; settle();
+  });
   if(root.classList.contains('op-live')) mode(true);
   settle();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(settle);
