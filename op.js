@@ -7,15 +7,15 @@
   function $$(s){ return [].slice.call(op.querySelectorAll(s)); }
 
   var view=$('.op-view'), stage=$('.op-stage'), cam=$('.op-cam'), seat=$('.op-seat'), night=$('.op-night'), scrim=$('.op-scrim'), nav=document.getElementById('nav'),
-      text=$('.op-text'), tools=$('.op-tools-w'), head=$('.op-head'), finds=$$('.op-find'),
+      text=$('.op-text'), tools=$('.op-tools-w'), head=$('.op-head'), last_=$('.op-end'), finds=$$('.op-find'),
       shell=[$('.op-shell'),$('.op-bar'),$('.op-foot')], kpis=$('.op-kpis'), panels=$('.op-panels'),
       wip=$('.op-wip'), wipOthers=[$('.op-wip .op-ph'),$('.op-rest-rows')], bill=$('.op-bill-p'), cos=$('.op-cos-p'),
-      halo=$('.op-halo'), fa=$$('.op-kpi:not(.op-same) .op-face-a'), fb=$$('.op-kpi:not(.op-same) .op-face-b'),
+      halo=$('.op-halo'), caps=$$('.op-cap'), fa=$$('.op-kpi:not(.op-same) .op-face-a'), fb=$$('.op-kpi:not(.op-same) .op-face-b'),
       sameN=$('.op-same .op-face-a .op-n'), sameK=$('.op-same .op-face-a .op-k'), sameB=$('.op-same .op-face-b');
 
   /* the places, in screens */
-  var T={full:.8, numsA:1.3, numsB:1.7, nightA:2.35, nightB:2.7, a1:3.2, b1:3.5, a2:3.95, b2:4.25, a3:4.65, b3:4.95, end:5.5};
-  var LEN=T.end+1;
+  var T={full:.62, numsA:.98, numsB:1.24, nightA:1.72, nightB:1.92, a1:2.26, b1:2.44, a2:2.74, b2:2.92, a3:3.16, b3:3.34, end:3.68, rest:3.8};
+  var LEN=T.rest+1;
   root.style.setProperty('--op-len',LEN);
 
   function clamp(x){ return x<0?0:x>1?1:x; }
@@ -44,7 +44,7 @@
       var sp=Math.min((VW-40)/b.w,(VH*.505-top-14)/b.h);   // the panel ends where the shade begins
       P.p2=pose(b.cx,b.cy,VW/2,VH*.505-b.h*sp/2,sp);
       P.p3=pose(c.cx,c.cy,VW/2,VH*.505-c.h*sp/2,sp);
-      P.end=pose(W/2,H/2,VW/2,mid,fit);
+      P.end=pose(W/2,0,VW/2,Math.max(VH*.6,last_.offsetTop+last_.offsetHeight+34),(VW-48)/W,14,0);
     } else {
       var sx=sr.left-vr.left+sr.width/2;
       P.hero=pose(W/2,H/2,sx,VH*.52,sr.width/W,4,-9);
@@ -57,7 +57,7 @@
       P.p1=pose(0,fl.cy,L,VH*.62,s1);
       P.p2=pose(W,b.cy,R,VH*.52,s2);
       P.p3=pose(W,c.cy,R,VH*.52,s2);
-      P.end=pose(W/2,H/2,VW/2,mid,fit);
+      P.end=P.night;
     }
     marks();
   }
@@ -81,27 +81,27 @@
     t(cam,'translate('+c.x.toFixed(2)+'px,'+c.y.toFixed(2)+'px) perspective(1800px) rotateX('+c.rx.toFixed(3)+'deg) rotateY('+c.ry.toFixed(3)+'deg) scale('+c.s.toFixed(4)+')');
 
     // first screen leaves at the speed of the finger
-    var up=-Math.min(p,1.2)*VH;
+    var up=-Math.min(p,1)*VH;
     t(text,'translateY('+up.toFixed(1)+'px)'); t(tools,'translateY('+up.toFixed(1)+'px)');
     o(text,1-ss(p,.1,.32)); o(tools,1-ss(p,.05,.3));
 
     // inside the tiles: everything but the four tiles steps back, then the drums turn
-    var alone=hump(p,.84,1.14,1.72,1.96);
+    var alone=hump(p,T.full+.03,T.numsA-.1,T.numsB+.02,T.numsB+.24);
     shell.forEach(function(e){ o(e,1-alone); }); 
     fa.forEach(function(e,i){
-      var r=hump(p,1.0+i*.05,1.2+i*.05,1.68+i*.03,1.86+i*.03);
+      var r=hump(p,T.full+.14+i*.04,T.full+.3+i*.04,T.numsB+.01+i*.03,T.numsB+.16+i*.03);
       t(e,'translateY('+(-100*r).toFixed(2)+'%)'); t(fb[i],'translateY('+(100-100*r).toFixed(2)+'%)');
     });
 
     // $371M is the one number both rows share: it stays, and grows
-    var g=hump(p,.96,1.2,1.7,1.9); t(sameN,'scale('+(1+.27*g).toFixed(4)+')'); o(sameK,1-seg(g,0,.45)); o(sameB,seg(g,.55,1));
+    var g=hump(p,T.full+.12,T.full+.32,T.numsB+.02,T.numsB+.2); t(sameN,'scale('+(1+.27*g).toFixed(4)+')'); o(sameK,1-seg(g,0,.45)); o(sameB,seg(g,.55,1));
 
     // night
-    t(night,'translateY('+(102*(1-ss(p,T.numsB+.22,T.nightA+.02))).toFixed(2)+'%)');
-    o(head,hump(p,T.nightA-.08,T.nightA+.06,T.nightB+.02,T.nightB+.2));
+    t(night,'translateY('+(102*(1-ss(p,T.numsB+.2,T.nightA+.02))).toFixed(2)+'%)');
+    o(head,hump(p,T.nightA-.08,T.nightA+.06,T.nightB,T.nightB+.14));
 
     // three places: the rest dims, one thing stays lit
-    var d1=hump(p,T.nightB+.15,T.a1,T.b1,T.a2-.1), d2=hump(p,T.b1+.1,T.a2,T.b2,T.a3-.05), d3=hump(p,T.b2+.05,T.a3,T.b3,T.end-.15), any=Math.max(d1,d2,d3), lo=.8;
+    var d1=hump(p,T.nightB+.12,T.a1,T.b1,T.a2-.08), d2=hump(p,T.b1+.08,T.a2,T.b2,T.a3-.04), d3=hump(p,T.b2+.04,T.a3,T.b3,T.end-.12), any=Math.max(d1,d2,d3), lo=.8;
     o(kpis,1-lo*any);
     o(panels,1-alone);
     wipOthers.forEach(function(e){ o(e,1-lo*Math.max(d1*.7,d2,d3)); });
@@ -109,9 +109,11 @@
     o(bill,1-lo*Math.max(d1,d3)); o(cos,1-lo*Math.max(d1,d2));
     var F=[[T.a1,T.b1],[T.a2,T.b2],[T.a3,T.b3]];
     finds.forEach(function(e,i){
-      var v=hump(p,F[i][0]-.14,F[i][0]+.02,F[i][1]-.02,F[i][1]+.11);
-      o(e,v); t(e,'translateY('+((seg(p,F[i][0]-.14,F[i][1]+.16)-.5)*-46).toFixed(1)+'px)');
+      var v=hump(p,F[i][0]-.12,F[i][0]+.01,F[i][1],F[i][1]+(phone?.07:.1));
+      o(e,v); t(e,'translateY('+((seg(p,F[i][0]-.12,F[i][1]+.1)-.5)*-46).toFixed(1)+'px)');
     });
+    var e=ss(p,T.end-.12,T.end+.02); o(last_,e); if(last_._p!==(e>.5)){ last_._p=e>.5; last_.style.pointerEvents=e>.5?'auto':'none'; }
+    var cs='scale('+seg(p,LEN-1,LEN-.92).toFixed(3)+')'; caps.forEach(function(x){ t(x,cs); });
     if(phone) o(scrim,any);
     var dark=p>T.nightA-.08 && p<dEnd;
     if(dark!==nav._d){ nav._d=dark; nav.classList.toggle('op-dark',dark); }
@@ -123,7 +125,7 @@
   function marks(){
     markTop.style.top='0'; markTop.style.height=(T.nightA-.4)*VH+'px';
     markFeat.style.top=(T.nightA+.08)*VH+'px'; markFeat.style.height=(LEN-T.nightA-.08)*VH+'px';
-    var af=document.getElementById('op-after'); if(af) dEnd=(op.offsetHeight+af.offsetHeight-40)/VH;
+    dEnd=(op.offsetHeight-40)/VH;
   }
   ['top','featured'].forEach(function(id){ var e=document.getElementById(id); if(e) e.removeAttribute('id'); });
   markTop=mark('top'); markFeat=mark('featured');
@@ -149,4 +151,5 @@
 
   /* a link that has scrolled out of sight brings its place back when focused */
   text.addEventListener('focusin',function(){ if(place()>.2) scrollTo(0,y0); });
+  last_.addEventListener('focusin',function(){ var p=place(); if(p<T.end || p>T.rest+.4) scrollTo(0,y0+(T.end+.06)*VH); });
 })();
