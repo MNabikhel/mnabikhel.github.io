@@ -164,7 +164,7 @@
 .cue7-live [data-mode=cloud] .cue7-ai{transform:translate(-7px,-147px)}
 
 /* the thread's end: lit as far as it was tried, dashed where nobody has been */
-.cue7-test .cue7-row{align-items:end;grid-template-columns:1fr 1fr}
+.cue7-test .cue7-row{grid-template-columns:minmax(0,40em)}
 .cue7-test ul{list-style:none;position:relative;margin-top:30px}
 .cue7-test li{position:relative;padding:0 0 26px 40px;font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:var(--cream)}
 .cue7-todo li{color:var(--soft)}
