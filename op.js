@@ -13,9 +13,8 @@
       halo=$('.op-halo'), caps=$$('.op-cap'), others=$$('.op-cos .op-row:not(.pend)');
 
   /* the places, in screens */
-  var T={full:.54, go:.62, seat:1.06, nightA:1.02, nightB:1.2, a1:1.52, b1:1.68, a2:2.2, b2:2.36, a3:2.62, b3:2.76, end:3.2, rest:3.28};
-  var LEN=T.rest+1;
-  root.style.setProperty('--op-len',LEN);
+  var T={full:.5, go:.54, seat:.92, nightA:.88, nightB:1.08, a1:1.34, b1:1.48, a2:1.94, b2:2.1, a3:2.34, b3:2.54, end:2.88};
+  var LEN;
 
   function clamp(x){ return x<0?0:x>1?1:x; }
   function ss(p,a,b){ var x=clamp((p-a)/(b-a)); return x*x*(3-2*x); }          // smooth step
@@ -31,7 +30,7 @@
 
   function measure(){
     finds.forEach(function(e){ e.style.top=''; });
-    phone=innerWidth<=820; VW=stage.offsetWidth; VH=stage.offsetHeight; W=cam.offsetWidth; H=cam.offsetHeight;
+    phone=innerWidth<=820; LEN=T.end+(phone?1.14:1.02); root.style.setProperty('--op-len',LEN); VW=stage.offsetWidth; VH=stage.offsetHeight; W=cam.offsetWidth; H=cam.offsetHeight;
     var top=phone?66:76, k=box(kpis), w=box(wip), fl=box($('.op-row.flag')), b=box(bill), c=box(cos);
     var sr=seat.getBoundingClientRect(), vr=view.getBoundingClientRect();
     var fit=Math.min((VW-(phone?28:120))/W,(VH-top-(phone?18:40))/H), mid=top+(VH-top)/2;
@@ -74,7 +73,7 @@
     var s=a.s*Math.pow(b.s/a.s,t), q=Math.abs(b.s-a.s)<.02*a.s?t:(s-a.s)/(b.s-a.s);
     return {x:a.x+(b.x-a.x)*q, y:a.y+(b.y-a.y)*q, s:s, rx:a.rx+(b.rx-a.rx)*t, ry:a.ry+(b.ry-a.ry)*t};
   }
-  var track=[[0,'hero'],[.06,'hero'],[T.full,'full'],[T.go,'full'],[T.seat,'night'],[T.nightB,'night'],[T.a1,'p1'],[T.b1,'p1'],[T.a2,'p2'],[T.b2,'p2'],[T.a3,'p3'],[T.b3,'p3'],[T.end,'end']];
+  var track=[[0,'hero'],[.13,'hero'],[T.full,'full'],[T.go,'full'],[T.seat,'night'],[T.nightB,'night'],[T.a1,'p1'],[T.b1,'p1'],[T.a2,'p2'],[T.b2,'p2'],[T.a3,'p3'],[T.b3,'p3'],[T.end,'end']];
   function camera(p){
     for(var i=1;i<track.length;i++) if(p<=track[i][0]) return mix(poses[track[i-1][1]],poses[track[i][1]],ss(p,track[i-1][0],track[i][0]));
     return poses.end;
@@ -92,11 +91,11 @@
     // first screen leaves at the speed of the finger
     var up=-Math.min(p,1)*VH;
     t(text,'translateY('+up.toFixed(1)+'px)'); t(tools,'translateY('+up.toFixed(1)+'px)');
-    o(text,1-ss(p,.05,.21)); o(tools,1-ss(p,.03,.18));
+    o(text,1-ss(p,.24,.44)); o(tools,1-ss(p,.1,.3));
 
     // night
     t(night,'translateY('+(102*(1-ss(p,T.full,T.nightA-.02))).toFixed(2)+'%)');
-    var hd=hump(p,T.nightA-.04,T.nightA+.07,T.nightB,T.nightB+(phone?.09:.14)); o(head,hd); live(head,hd);
+    var hd=hump(p,T.nightA-.05,T.nightA+.04,T.nightB+(phone?0:.05),T.nightB+(phone?.09:.12)); o(head,hd); live(head,hd);
 
     // three places: the rest dims, one thing stays lit
     var d1=hump(p,T.nightB+.12,T.a1,T.b1,T.a2-.08), d2=hump(p,T.b1+.08,T.a2,T.b2,T.a3-.04), d3=hump(p,T.b2+.04,T.a3,T.b3,T.end-.12), any=Math.max(d1,d2,d3), lo=.8;
@@ -104,14 +103,16 @@
     wipOthers.forEach(function(e){ o(e,1-lo*Math.max(d1*.7,d2,d3)); });
     o(halo,d1);
     o(bill,1-lo*Math.max(d1,d3)); o(cos,1-lo*Math.max(d1,d2));
-    var F=[[T.a1,T.b1],[T.a2,T.b2],[T.a3,T.b3]];
+    /* a sentence comes while the picture is still travelling, and stays until the picture leaves:
+       on a phone it stands below the picture; on a computer the dashboard uncovers it and covers it again */
+    var F=phone?[[T.a1-.1,T.a1,T.b1+.18,T.b1+.24],[T.b1+.25,T.b1+.33,T.b2+.11,T.b2+.16],[T.b2+.16,T.b2+.22,T.b3+.05,T.b3+.11]]
+               :[[T.nightB+.12,T.nightB+.2,T.b1+.1,T.b1+.2],[T.a2-.14,T.a2-.04,T.b2+.11,T.b2+.16],[T.b2+.16,T.b2+.22,T.b3+.08,T.b3+.16]];
     finds.forEach(function(e,i){
-      var a=F[i][0]+(i==1||phone&&!i?.05:0), v=hump(p,a-.12,a+.01,F[i][1],F[i][1]+(phone?.07:.1));
-      o(e,v); t(e,'translateY('+((seg(p,F[i][0]-.12,F[i][1]+.1)-.5)*-46).toFixed(1)+'px)');
+      var f=F[i]; o(e,hump(p,f[0],f[1],f[2],f[3])); t(e,'translateY('+((seg(p,f[0],f[3])-.5)*-46).toFixed(1)+'px)');
     });
     var e=ss(p,T.end-.12,T.end+.02); o(last_,e); live(last_,e);
     var cs='scale('+seg(p,LEN-1,LEN-.92).toFixed(3)+')'; caps.forEach(function(x){ t(x,cs); });
-    if(phone) o(scrim,any);
+    if(phone) o(scrim,hump(p,T.nightB+.1,T.a1-.04,T.b3+.07,T.end-.08));
     var lit=p>T.nightA+.02; if(lit!==cam._l){ cam._l=lit; cam.classList.toggle('op-lit',lit); }
     var away=p>1; if(away!==text._w){ text._w=away; text.classList.toggle('op-away',away); }
     dark(p>T.nightA-.04 && p<dEnd);

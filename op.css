@@ -79,7 +79,7 @@
   .op-cam{--u:min(1.4px,calc((100vw - 40px)/360));width:calc(var(--u)*360);justify-self:center}
   .op-shell{border-radius:calc(var(--u)*20)}
   .op-bar{height:calc(var(--u)*42);padding:0 calc(var(--u)*16);font-size:calc(var(--u)*13.5);border-radius:calc(var(--u)*20) calc(var(--u)*20) 0 0}
-  .op-bar span{font-size:calc(var(--u)*10)}
+  .op-bar span{font-size:calc(var(--u)*12);letter-spacing:0}
   .op-body{padding:calc(var(--u)*10)}
   .op-kpis{grid-template-columns:1fr 1fr;gap:calc(var(--u)*8)}
   .op-kpi{height:calc(var(--u)*98);border-radius:calc(var(--u)*13)}
@@ -91,12 +91,12 @@
   .op-panel{border-radius:calc(var(--u)*13);padding:calc(var(--u)*12)}
   .op-ph{font-size:calc(var(--u)*12.5)}
   .op-ph span{font-size:calc(var(--u)*9.5)}
-  .op-hd{font-size:calc(var(--u)*9.5);grid-template-columns:calc(var(--u)*66) 1fr calc(var(--u)*106);column-gap:calc(var(--u)*6);margin-top:calc(var(--u)*7)}
+  .op-hd{font-size:calc(var(--u)*12);grid-template-columns:calc(var(--u)*78) 1fr calc(var(--u)*102);column-gap:calc(var(--u)*6);margin-top:calc(var(--u)*7)}
   .op-hd span:last-child{padding-left:calc(var(--u)*8)}
-  .op-row{font-size:calc(var(--u)*10.5)}
+  .op-row{font-size:calc(var(--u)*12.2)}
   .op-row s{height:calc(var(--u)*7)}
   .op-sched{margin-top:calc(var(--u)*3)}
-  .op-sched .op-row{grid-template-columns:calc(var(--u)*66) 1fr calc(var(--u)*40) calc(var(--u)*56) calc(var(--u)*38);column-gap:calc(var(--u)*6)}
+  .op-sched .op-row{grid-template-columns:calc(var(--u)*78) 1fr calc(var(--u)*42) calc(var(--u)*46) calc(var(--u)*42);column-gap:calc(var(--u)*6)}
   .op-sched .op-row s.gp{margin-left:calc(var(--u)*8)}
   .op-bill .op-row,.op-cos .op-row{font-size:calc(var(--u)*7.5)}
   .op-bill .op-row{grid-template-columns:calc(var(--u)*46) 1fr}
@@ -109,7 +109,7 @@
   .op-zero{left:calc(var(--u)*46 + (100% - var(--u)*46)*.7)}
   .op-bill .op-row em{font-size:calc(var(--u)*6)}
   .op-foot b{display:none}
-  .op-foot{font-size:calc(var(--u)*9);margin-top:calc(var(--u)*8);height:calc(var(--u)*14)}
+  .op-foot{font-size:calc(var(--u)*12);margin-top:calc(var(--u)*9);height:calc(var(--u)*17)}
 }
 
 /* ---------- first screen ---------- */
@@ -134,6 +134,12 @@
 .op-find h3 em{font-style:normal;color:var(--c)}
 .op-find p{color:#b3c3d8;margin-top:14px;font-size:16px}
 @media(max-width:820px){.op-finds{grid-template-columns:1fr;gap:48px}}
+
+/* the still page shows the real report beside the heading */
+.op-shot{display:block;width:100%;height:auto;border-radius:14px;margin-top:44px}
+@media(min-width:981px){html:not(.op-live) .op-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}html:not(.op-live) .op-head h2{font-size:min(4vw,57px)}.op-shot{margin-top:0}}
+.op-live .op-shot{display:none}
+@media print{.op-shot{display:none}}
 
 /* ---------- the last place: how it was made, and the way in ---------- */
 .op-end{margin-top:clamp(96px,10vw,150px)}
