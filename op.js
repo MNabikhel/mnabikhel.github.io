@@ -2,7 +2,7 @@
    sizes are measured on load and resize only, never while scrolling. */
 (function(){
   var root=document.documentElement, op=document.getElementById('op');
-  if(!op || !root.classList.contains('op-live')) return;
+  if(!op) return;
   function $(s){ return op.querySelector(s); }
   function $$(s){ return [].slice.call(op.querySelectorAll(s)); }
 
@@ -10,11 +10,11 @@
       text=$('.op-text'), tools=$('.op-tools-w'), head=$('.op-head'), last_=$('.op-end'), finds=$$('.op-find'),
       shell=[$('.op-shell'),$('.op-bar'),$('.op-foot')], kpis=$('.op-kpis'), panels=$('.op-panels'),
       wip=$('.op-wip'), wipOthers=[$('.op-wip .op-ph'),$('.op-rest-rows')], bill=$('.op-bill-p'), cos=$('.op-cos-p'),
-      halo=$('.op-halo'), caps=$$('.op-cap'), fa=$$('.op-kpi:not(.op-same) .op-face-a'), fb=$$('.op-kpi:not(.op-same) .op-face-b'),
+      halo=$('.op-halo'), caps=$$('.op-cap'), others=$$('.op-cos .op-row:not(.pend)'), fa=$$('.op-kpi:not(.op-same) .op-face-a'), fb=$$('.op-kpi:not(.op-same) .op-face-b'),
       sameN=$('.op-same .op-face-a .op-n'), sameK=$('.op-same .op-face-a .op-k'), sameB=$('.op-same .op-face-b'), tiles=$$('.op-tile');
 
   /* the places, in screens */
-  var T={full:.62, numsA:.98, numsB:1.26, seat:1.6, nightA:1.74, nightB:1.94, a1:2.26, b1:2.44, a2:2.74, b2:2.92, a3:3.16, b3:3.34, end:3.68, rest:3.8};
+  var T={full:.6, numsA:.95, numsB:1.22, seat:1.56, nightA:1.7, nightB:1.86, a1:2.18, b1:2.34, a2:2.86, b2:3.02, a3:3.28, b3:3.42, end:3.86, rest:3.94};
   var LEN=T.rest+1;
   root.style.setProperty('--op-len',LEN);
 
@@ -59,7 +59,7 @@
       var gap=Math.max(32,VW*.03), L=finds[0].offsetLeft+finds[0].offsetWidth+gap, R=finds[1].offsetLeft-gap, pad=w.x;
       var s1=(VW*.985-L)/(w.w+pad), s2=Math.min(R*.93/(b.w+pad),VH*.8/b.h);
       // the coloured words and the lit bar share one line, at 58% of the height
-      var line=VH*.58, big=box($('.op-row.big')), pend=box($('.op-row.pend'));
+      var line=Math.max(VH*.58,top+(fl.cy-w.y)*s1+6), big=box($('.op-row.big')), pend=box($('.op-row.pend'));
       finds.forEach(function(e){ var m=e.querySelector('em'); e.style.top=(line-(m.offsetTop+m.offsetHeight-lineH(m)/2)+e.offsetHeight/2).toFixed(1)+'px'; });
       P.p1=pose(0,fl.cy,L,line,s1);
       P.p2=pose(W,big.cy,R,line,s2);
@@ -74,7 +74,7 @@
     var s=a.s*Math.pow(b.s/a.s,t), q=Math.abs(b.s-a.s)<.02*a.s?t:(s-a.s)/(b.s-a.s);
     return {x:a.x+(b.x-a.x)*q, y:a.y+(b.y-a.y)*q, s:s, rx:a.rx+(b.rx-a.rx)*t, ry:a.ry+(b.ry-a.ry)*t};
   }
-  var track=[[0,'hero'],[.06,'hero'],[T.full,'full'],[T.numsA,'nums'],[T.numsB,'nums'],[T.seat,'night'],[T.nightB,'night'],[T.a1,'p1'],[T.b1,'p1'],[T.a2,'p2'],[T.b2,'p2'],[T.a3,'p3'],[T.b3,'p3'],[T.end,'end']];
+  var track=[[0,'hero'],[.06,'hero'],[T.full,'full'],[T.numsA,'nums'],[T.numsB+.05,'nums'],[T.seat,'night'],[T.nightB,'night'],[T.a1,'p1'],[T.b1,'p1'],[T.a2,'p2'],[T.b2,'p2'],[T.a3,'p3'],[T.b3,'p3'],[T.end,'end']];
   function camera(p){
     for(var i=1;i<track.length;i++) if(p<=track[i][0]) return mix(poses[track[i-1][1]],poses[track[i][1]],ss(p,track[i-1][0],track[i][0]));
     return poses.end;
@@ -92,76 +92,107 @@
     // first screen leaves at the speed of the finger
     var up=-Math.min(p,1)*VH;
     t(text,'translateY('+up.toFixed(1)+'px)'); t(tools,'translateY('+up.toFixed(1)+'px)');
-    o(text,1-ss(p,.1,.32)); o(tools,1-ss(p,.05,.3));
+    o(text,1-ss(p,.05,.21)); o(tools,1-ss(p,.03,.18));
 
     // inside the tiles: everything but the four tiles steps back, then the drums turn
-    var alone=hump(p,T.full+.03,T.numsA-.1,T.numsB+.02,T.numsB+.24);
+    var alone=hump(p,T.full+.03,T.numsA-.12,T.numsB+.1,T.numsB+.26);
     o(shell[0],1-alone); o(shell[1],1-alone);
     fa.forEach(function(e,i){
-      var r=hump(p,T.full+.14+i*.04,T.full+.3+i*.04,T.numsB+.01+i*.03,T.numsB+.16+i*.03);
+      var r=hump(p,T.full+.15+i*.03,T.full+.29+i*.03,T.numsB+.01+i*.022,T.numsB+.12+i*.022);
       t(e,'translateY('+(-100*r).toFixed(2)+'%)'); t(fb[i],'translateY('+(100-100*r).toFixed(2)+'%)');
     });
 
     // landed, the numbers stand bare on the paper
-    var bare=1-hump(p,T.numsA-.04,T.numsA+.06,T.numsB-.08,T.numsB+.02); tiles.forEach(function(e){ o(e,bare); });
+    var bare=1-hump(p,T.numsA-.05,T.numsA+.02,T.numsB-.06,T.numsB+.01); tiles.forEach(function(e){ o(e,bare); });
     // $371M is the one number both rows share: it stays, and grows
-    var g=hump(p,T.full+.12,T.full+.32,T.numsB+.02,T.numsB+.2); t(sameN,'translateY('+(-dropN*g).toFixed(2)+'px) scale('+(1+(bigN-1)*g).toFixed(4)+')'); o(sameK,1-seg(g,0,.45)); o(sameB,seg(g,.55,1));
+    var g=hump(p,T.full+.14,T.full+.32,T.numsB,T.numsB+.14); t(sameN,'translateY('+(-dropN*g).toFixed(2)+'px) scale('+(1+(bigN-1)*g).toFixed(4)+')'); o(sameK,1-seg(g,0,.45)); o(sameB,seg(g,.55,1));
 
     // night
-    t(night,'translateY('+(102*(1-ss(p,T.numsB+.24,T.nightA+.02))).toFixed(2)+'%)');
-    var hd=hump(p,T.nightA-.08,T.nightA+.06,T.nightB,T.nightB+.14); o(head,hd); live(head,hd);
+    t(night,'translateY('+(102*(1-ss(p,T.numsB+.28,T.nightA+.02))).toFixed(2)+'%)');
+    var hd=hump(p,T.nightA-.04,T.nightA+.07,T.nightB,T.nightB+(phone?.09:.14)); o(head,hd); live(head,hd);
 
     // three places: the rest dims, one thing stays lit
     var d1=hump(p,T.nightB+.12,T.a1,T.b1,T.a2-.08), d2=hump(p,T.b1+.08,T.a2,T.b2,T.a3-.04), d3=hump(p,T.b2+.04,T.a3,T.b3,T.end-.12), any=Math.max(d1,d2,d3), lo=.8;
-    o(shell[2],(1-alone)*(1-any)); o(kpis,1-lo*any);
+    o(shell[2],(1-alone)*(1-any)); o(kpis,1-any); others.forEach(function(e){ o(e,1-.6*d3); });
     o(panels,1-alone);
     wipOthers.forEach(function(e){ o(e,1-lo*Math.max(d1*.7,d2,d3)); });
     o(halo,d1);
     o(bill,1-lo*Math.max(d1,d3)); o(cos,1-lo*Math.max(d1,d2));
     var F=[[T.a1,T.b1],[T.a2,T.b2],[T.a3,T.b3]];
     finds.forEach(function(e,i){
-      var v=hump(p,F[i][0]-.12,F[i][0]+.01,F[i][1],F[i][1]+(phone?.07:.1));
+      var a=F[i][0]+(i==1||phone&&!i?.05:0), v=hump(p,a-.12,a+.01,F[i][1],F[i][1]+(phone?.07:.1));
       o(e,v); t(e,'translateY('+((seg(p,F[i][0]-.12,F[i][1]+.1)-.5)*-46).toFixed(1)+'px)');
     });
     var e=ss(p,T.end-.12,T.end+.02); o(last_,e); live(last_,e);
     var cs='scale('+seg(p,LEN-1,LEN-.92).toFixed(3)+')'; caps.forEach(function(x){ t(x,cs); });
     if(phone) o(scrim,any);
-    var dark=p>T.nightA-.08 && p<dEnd;
-    if(dark!==nav._d){ nav._d=dark; nav.classList.toggle('op-dark',dark); }
+    dark(p>T.nightA-.04 && p<dEnd);
   }
 
-  /* the page's own anchors point at places in the scene */
-  var markTop,markFeat,dEnd=99;
-  function mark(id,a,b){ var m=document.createElement('span'); m.className='op-mark'; m.id=id; op.appendChild(m); m._a=a; m._b=b; return m; }
+  /* the page's own anchors point at places in the scene; in the still page they are the real parts */
+  var ids=['top','featured'], homes=ids.map(function(id){ return document.getElementById(id); }), dEnd=99, on=false, meta=document.querySelector('meta[name=theme-color]');
+  var pins=ids.map(function(){ var m=document.createElement('span'); m.className='op-mark'; op.appendChild(m); return m; });
   function marks(){
-    markTop.style.top='0'; markTop.style.height=(T.nightA-.4)*VH+'px';
-    markFeat.style.top=(T.nightA+.08)*VH+'px'; markFeat.style.height=(LEN-T.nightA-.08)*VH+'px';
+    pins[0].style.top='0'; pins[0].style.height=(T.nightA-.4)*VH+'px';
+    pins[1].style.top=(T.nightA+.08)*VH+'px'; pins[1].style.height=(LEN-T.nightA-.08)*VH+'px';
     dEnd=(op.offsetHeight-40)/VH;
   }
-  ['top','featured'].forEach(function(id){ var e=document.getElementById(id); if(e) e.removeAttribute('id'); });
-  markTop=mark('top'); markFeat=mark('featured');
+  function mode(live){
+    on=live; root.classList.toggle('op-live',live);
+    ids.forEach(function(id,i){ homes[i].id=live?'':id; pins[i].id=live?id:''; pins[i].hidden=!live; });
+    if(live) return;
+    // back to the still page: give every moved part its own place again
+    $$('*').forEach(function(e){
+      if(e._t!==undefined) e.style.transform='';
+      if(e._o!==undefined) e.style.opacity='';
+      if(e._p!==undefined) e.style.pointerEvents='';
+      e._t=e._o=e._p=undefined;
+    });
+    finds.forEach(function(e){ e.style.top=''; });
+    dark(false);
+  }
+  function dark(d){ if(nav._d===d) return; nav._d=d; nav.classList.toggle('op-dark',d); if(meta) meta.content=d?'#0c1a2b':'#f7f6f2'; }
 
   var y0=0, cur=-1, want=0, raf=0, last=0;
   function place(){ return Math.max(0,(scrollY-y0)/VH); }
   function tick(now){
+    raf=0; if(!on) return;
     var dt=Math.min(64,now-last||16); last=now;
     cur+= (want-cur)*(1-Math.exp(-dt/70));
     if(Math.abs(want-cur)<.0006) cur=want;
     paint(cur);
-    raf= cur===want?0:requestAnimationFrame(tick);
+    if(cur!==want) raf=requestAnimationFrame(tick);
   }
-  function kick(){ want=place(); if(cur<0){ cur=want; paint(cur); return; } if(!raf && want!==cur){ last=performance.now(); raf=requestAnimationFrame(tick); } }
-  function resize(){ measure(); y0=op.offsetTop; want=cur=place(); paint(cur); }
+  function kick(){ if(!on) return; want=place(); if(!raf && want!==cur){ last=performance.now(); raf=requestAnimationFrame(tick); } }
+  function settle(){ if(!on) return; measure(); y0=op.offsetTop; want=cur=place(); paint(cur); }
   addEventListener('scroll',kick,{passive:true});
-  var lastW=0,lastH=0;
-  function maybe(){ var w=innerWidth,h=stage.offsetHeight; if(w!==lastW||h!==lastH){ lastW=w; lastH=h; resize(); } }
-  addEventListener('resize',maybe);
-  maybe();
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(resize);
-  addEventListener('load',resize);
+
+  /* a new window size: choose scene or still page again, and stay at the same place of the story.
+     A phone's address bar changes only the height; that is not a new size. */
+  var lastW=innerWidth, lastH=innerHeight, was=0;
+  addEventListener('scroll',function(){ if(innerWidth===lastW) was=scrollY; },{passive:true});
+  function resized(){
+    var w=innerWidth, h=innerHeight;
+    if(w===lastW && (h===lastH || w<=820 && matchMedia('(pointer:coarse)').matches)) return;
+    lastW=w; lastH=h;
+    var p=on?Math.max(0,(was-y0)/VH):Math.max(0,(scrollY-op.offsetTop)/op.offsetHeight*LEN), fits=opFits();
+    if(fits!==on) mode(fits);
+    if(on) measure();
+    if(p>.02 && p<LEN-.2){
+      root.style.scrollBehavior='auto';
+      scrollTo(0,op.offsetTop+(on?p*VH:p/LEN*op.offsetHeight));
+      root.style.scrollBehavior='';
+    }
+    was=scrollY; settle();
+  }
+  addEventListener('resize',resized);
+  if(root.classList.contains('op-live')) mode(true);
+  settle();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(settle);
+  addEventListener('load',settle);
 
   /* a link that has scrolled out of sight brings its place back when focused */
-  text.addEventListener('focusin',function(){ if(place()>.2) scrollTo(0,y0); });
-  head.addEventListener('focusin',function(){ var p=place(); if(p<T.nightA || p>T.nightB+.05) scrollTo(0,y0+(T.nightA+.1)*VH); });
-  last_.addEventListener('focusin',function(){ var p=place(); if(p<T.end || p>T.rest+.4) scrollTo(0,y0+(T.end+.06)*VH); });
+  text.addEventListener('focusin',function(){ if(on && place()>.2) scrollTo(0,y0); });
+  head.addEventListener('focusin',function(){ var p=place(); if(!on) return; if(p<T.nightA || p>T.nightB+.05) scrollTo(0,y0+(T.nightA+.1)*VH); });
+  last_.addEventListener('focusin',function(){ var p=place(); if(!on) return; if(p<T.end || p>T.rest+.4) scrollTo(0,y0+(T.end+.06)*VH); });
 })();

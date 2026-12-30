@@ -115,6 +115,7 @@
   .op-bill-p .op-ph,.op-cos-p .op-ph{font-size:calc(var(--u)*10)}
   .op-zero{left:calc(var(--u)*46 + (100% - var(--u)*46)*.7)}
   .op-bill .op-row em{font-size:calc(var(--u)*6)}
+  .op-foot b{display:none}
   .op-foot{font-size:calc(var(--u)*9);margin-top:calc(var(--u)*8);height:calc(var(--u)*14)}
 }
 
@@ -155,8 +156,8 @@
    the scroll scene
    ============================================================ */
 @media screen{
-.op-live .op{height:calc(var(--op-len,6.3)*100vh);height:calc(var(--op-len,6.3)*100svh)}
-.op-live .op-view{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--paper)}
+.op-live .op{height:calc(var(--op-len,6.3)*100vh);height:calc(var(--op-len,6.3)*100svh + 100lvh - 100svh)}
+.op-live .op-view{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip;background:var(--paper)}
 /* the dark room gets its round bottom corners only while it leaves */
 .op-live .op-cap{display:block;position:absolute;bottom:-1px;z-index:7;width:var(--r-xl);height:var(--r-xl);transform:scale(0);pointer-events:none}
 .op-live .op-cap.l{left:-1px;transform-origin:0 100%;background:radial-gradient(circle at 100% 0,transparent calc(var(--r-xl) - .5px),var(--paper) var(--r-xl))}
@@ -182,7 +183,7 @@
 /* the numbers live on the dashboard's own tiles; the list stays for screen readers */
 .op-live .op-nums{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
 
-.op-live .op-night{display:block;position:absolute;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:3;transform:translateY(102%);
+.op-live .op-night{display:block;position:absolute;left:0;right:0;top:-40px;height:calc(100vh + 40px);height:calc(100lvh + 40px);z-index:3;transform:translateY(102%);
   background:
     radial-gradient(34% 44% at 75% 53%,rgba(127,179,232,var(--op-glow,.17)),transparent 100%),
     radial-gradient(60% 60% at 12% 6%,rgba(43,106,163,.5),transparent 62%),
@@ -221,8 +222,9 @@
   .op-live .op-in{transform:none}
   .op-live .op-find h3{font-size:clamp(34px,10vw,52px)}
   .op-live .op-find p{margin-top:14px}
-  .op-live .op-scrim{display:block;position:absolute;left:0;right:0;bottom:calc(100svh - 100lvh);height:51%;z-index:5;opacity:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(12,26,43,0),rgba(12,26,43,.96) 30%,var(--deep) 50%)}
+  /* the shade is measured from the top of the small window, so Safari's moving bar cannot shift it */
+  .op-live .op-scrim{display:block;position:absolute;left:0;right:0;top:49%;bottom:-30vh;z-index:5;opacity:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(12,26,43,0),rgba(12,26,43,.96) 15vh,var(--deep) 25vh)}
 }
 @media(min-width:600px) and (max-width:820px){
   .op-live .op .hero h1{font-size:84px}
@@ -234,7 +236,7 @@
 
 /* the nav goes dark with the room */
 .nav{transition:background .4s,border-color .4s,box-shadow .4s,color .4s}
-.nav.op-dark{background:rgba(12,26,43,.72);border-color:rgba(255,255,255,.09);box-shadow:none;color:#fff}
+.nav.op-dark{background:rgba(12,26,43,.92);border-color:rgba(255,255,255,.09);box-shadow:none;color:#fff}
 .nav.op-dark .brand-role,.nav.op-dark .nav-links a:not(.nav-cta){color:#b3c3d8}
 .nav.op-dark .nav-links a:not(.nav-cta):hover,.nav.op-dark .nav-links a.active{color:#fff;background:rgba(255,255,255,.1)}
 .nav.op-dark .nav-links a.nav-cta{background:#fff;color:var(--deep)}

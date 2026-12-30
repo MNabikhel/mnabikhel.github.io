@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="op.css">
 <script>/* the opening scene runs only where it fits; otherwise the page is still */
-if(matchMedia('(prefers-reduced-motion:no-preference) and (min-width:821px) and (min-height:560px),(prefers-reduced-motion:no-preference) and (max-width:820px) and (min-width:340px) and (min-height:600px)').matches)document.documentElement.classList.add('op-live');</script>
+function opFits(){ return matchMedia('(prefers-reduced-motion:no-preference) and (min-width:821px) and (min-height:560px),(prefers-reduced-motion:no-preference) and (min-width:340px) and (max-width:820px) and (min-height:540px)').matches; }
+if(opFits()) document.documentElement.classList.add('op-live');</script>
 <noscript><style>.intro{display:none}.fx,.reveal{opacity:1!important;transform:none!important;filter:none!important}.row .bar i{width:var(--w)}.spark rect{transform:none}</style></noscript>
 </head>
 <body>
