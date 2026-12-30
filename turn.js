@@ -4,7 +4,7 @@
 (function(){
   var D=document, W=innerWidth, at=null, hold=0, wait=0, back=[];
   var scenes=[['.cue6-track','.cue6-stage'],['.cd6-run','.cd6-stage']].map(function(s){ return {run:D.querySelector(s[0]),pin:D.querySelector(s[1])}; });
-  var parts=[].slice.call(D.querySelectorAll('.ng-in,.ng-nums,.wk-head,.wk-job,.cue6-foot,.cd6-foot,.wk-side,.wk-back,.wk-certs,.wk-also,.wk-hello,footer'));
+  var parts=[].slice.call(D.querySelectorAll('.ng-in,.ng-nums,.wk-head,.wk-job,.cue6-foot,.cd6-foot,.wk-side,.wk-back,.wk-certs,.wk-also,.wk-hello,.cue7-row,.cue7-head,.cue7-apps,.cue7-make,.cue7-end,.cd7-top,.cd7-step,.cd7-scam,.cd8-head,.cd8-step,.cd7-askb,.cd7-night,.cd7-keep,.cd7-built,footer'));
   var op=D.getElementById('op'), desk=scenes[1];
   function box(e){ return e.getBoundingClientRect(); }
   function pinned(s){ return getComputedStyle(s.pin).position==='sticky'; }
@@ -15,7 +15,7 @@
       h=scenes[i].pin.offsetHeight; if(pinned(scenes[i])) return {s:scenes[i],q:Math.min(1,Math.max(0,-r.top/(r.height-h)))};
       return {e:scenes[i].run,q:(mid-r.top)/r.height}; }
     var best=null,gap=1e9;
-    parts.forEach(function(e){ var r=box(e), g=Math.max(r.top-mid,mid-r.bottom,0); if(r.height&&g<gap){ gap=g; best={e:e,q:Math.min(1,Math.max(0,(mid-r.top)/r.height))}; } });
+    parts.forEach(function(e){ if(e.closest('[hidden]')) return; var r=box(e), g=Math.max(r.top-mid,mid-r.bottom,0); if(r.height&&g<gap){ gap=g; best={e:e,q:Math.min(1,Math.max(0,(mid-r.top)/r.height))}; } });
     return best;
   }
   function note(){ if(innerWidth===W&&performance.now()>hold) at=look(); }
