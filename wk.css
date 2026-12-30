@@ -27,7 +27,7 @@
 .wk-dial svg{border-radius:50%}
 .wk-ruler,.wk-sheet{max-width:540px}
 .wk-dots{max-width:460px}
-.wk-pic circle,.wk-pic path{fill:none}
+.wk-pic path{fill:none}
 .wk-was{stroke:#cbd5e0;stroke-width:3}
 .wk-now{stroke:var(--amber);stroke-width:4.5}
 .wk-num{font:600 84px/1 var(--sans);letter-spacing:-.05em;fill:var(--ink)}
