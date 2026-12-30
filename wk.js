@@ -1,26 +1,28 @@
 /* wk: the line that runs from job to job, and the four pictures it wakes.
    Without this file everything is there, finished and still. */
 (function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var calm=matchMedia('(prefers-reduced-motion: reduce)');
+  if(calm.matches || !('IntersectionObserver' in window)) return;
   var root=document.getElementById('work'); if(!root) return;
   var NS='http://www.w3.org/2000/svg';
   function el(n,a,p){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); p.appendChild(e); return e; }
 
   // the "by hand" state is laid over the finished picture and then taken away, mark by mark
-  function tick(p,x1,y1,x2,y2,w,delay){ el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:'#1F4E79','stroke-width':w,'class':'wk-lay',style:'transition-delay:'+delay+'ms'},p); }
+  function tick(p,x1,y1,x2,y2,w){ el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:'#1F4E79','stroke-width':w},p); }
   var build={
     dial:function(svg){
       var g=el('g',{},svg);
       [198,164,130,96].forEach(function(r,ring){
         for(var i=0;i<60;i++){
           var a=(i*6-87)*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
-          tick(g,240+(r-11)*c,240+(r-11)*s,240+(r+11)*c,240+(r+11)*s,3.4,(3-ring)*260+(59-i)*15);
+          if(i%5===0) var h=el('g',{'class':'wk-lay',style:'transition-delay:'+((3-ring)*260+(55-i)*15)+'ms'},g);
+          tick(h,240+(r-11)*c,240+(r-11)*s,240+(r+11)*c,240+(r+11)*s,3.4);
         }
       });
     },
     ruler:function(svg){
       var g=el('g',{},svg);
-      for(var i=0;i<60;i++){ var x=36+i*8; tick(g,x,30,x,i%5?72:92,3,(59-i)*22); }
+      for(var i=0;i<60;i++){ var x=36+i*8; if(i%5===0) var h=el('g',{'class':'wk-lay',style:'transition-delay:'+(55-i)*22+'ms'},g); tick(h,x,30,x,i%5?72:92,3); }
     },
     sheet:function(svg){
       var g=el('g',{},svg);
@@ -28,9 +30,11 @@
         el('rect',{x:30+i*48,y:30,width:48,height:306,fill:'url(#wk-cell)','class':'wk-lay',style:'transition-delay:'+(9-i)*110+'ms'},g);
     },
     dots:function(svg){
+      var ring={}, hr=el('g',{},svg);
       for(var r=0;r<13;r++) for(var c=0;c<16;c++){
-        el('circle',{cx:45+c*30,cy:45+r*30,r:7.5,'class':'wk-hr'},svg);
-        el('circle',{cx:45+c*30,cy:45+r*30,r:7.5,'class':'wk-ha',style:'transition-delay:'+Math.round(Math.hypot((c-7.5),r)*70)+'ms'},svg);
+        var k=Math.round(Math.hypot(c-7.5,r)); if(!ring[k]) ring[k]=el('g',{'class':'wk-ha',style:'transition-delay:'+k*70+'ms'},svg);
+        el('circle',{cx:45+c*30,cy:45+r*30,r:7.5,'class':'wk-hr'},hr);
+        el('circle',{cx:45+c*30,cy:45+r*30,r:7.5},ring[k]);
       }
     }
   };
@@ -51,14 +55,15 @@
     var lo=0,hi=1,t=.5; for(var i=0;i<16;i++){ t=(lo+hi)/2; var u=1-t, yy=3*u*u*t*.55+3*u*t*t*.45+t*t*t; if(yy<y) lo=t; else hi=t; }
     return l.a+(l.b-l.a)*(3*(1-t)*t*t+t*t*t);
   }
-  var queued=false;
+  var queued=false, force=false;
   function draw(){
-    queued=false;
+    queued=false; var f=force; force=false;
     var edge=innerHeight*.7;
     var rects=lines.map(function(l){ return l.el.getBoundingClientRect(); });
     lines.forEach(function(l,i){
       var r=rects[i], p=r.height?Math.max(l.p,0,Math.min(1,(edge-r.top)/r.height)):0; // never undone
-      if(p===l.p) return; l.p=p;
+      if(calm.matches) p=1;
+      if(p===l.p&&!f) return; l.p=p;
       l.clip.style.transform='translateY('+(p-1)*100+'%)';
       l.svg.style.transform='translateY('+(1-p)*100+'%)';
       l.dot.style.transform='translate('+(xAt(l,p)/100*r.width)+'px,'+(p*r.height)+'px)';
@@ -67,7 +72,8 @@
     });
   }
   function ask(){ if(!queued){ queued=true; requestAnimationFrame(draw); } }
-  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',function(){ lines.forEach(function(l){ l.p=-1; }); ask(); });
+  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',function(){ force=true; ask(); });
+  calm.addEventListener('change',function(){ if(calm.matches&&see) see.classList.add('wk-on'); ask(); });
   draw();
 })();
 
@@ -122,6 +128,7 @@
     var strip=b.parentNode;
     if(strip.scrollWidth>strip.clientWidth+1)strip.scrollTo({left:b.offsetLeft-strip.offsetLeft-20,behavior:calm.matches?'auto':'smooth'});
   })});
+  buttons.forEach(function(b){b.addEventListener('focus',function(){var s=b.parentNode;if(b.matches(':focus-visible')&&s.scrollWidth>s.clientWidth+1)s.scrollTo({left:b.offsetLeft-s.offsetLeft-20})})});
   $('.wk-cue-says').hidden=false;
 
   /* entrance, once: the line comes down, splits, draws the glasses, and they become real */
@@ -153,7 +160,8 @@
     root.classList.remove('wk-cue-wait');
   }
   var io=new IntersectionObserver(function(es){
-    if(es.some(function(e){return e.isIntersecting})){io.disconnect();play()}
+    if(es.some(function(e){return e.isIntersecting})){io.disconnect();calm.matches?root.classList.remove('wk-cue-wait'):play()}
   },{threshold:.25});
   io.observe(glasses);
+  calm.addEventListener('change',function(){if(calm.matches){io.disconnect();root.classList.remove('wk-cue-wait');root.getAnimations({subtree:true}).forEach(function(a){a.finish()})}});
 })();
