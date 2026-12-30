@@ -1,0 +1,119 @@
+/* CanUEven: the glasses on a table; the page moves the camera into the lens, and there you talk to it.
+   Without JavaScript it is one still picture with all its words. cue6.js adds .cue6-live. */
+.cue6{--cream:#fff5e6;--lvh:100vh;--svh:100vh;margin-inline:calc(50% - 50vw)}
+@supports(height:1svh){.cue6{--lvh:100lvh;--svh:100svh}}
+.cue6-stage{position:relative;height:min(var(--svh),62.5vw);min-height:min(var(--svh),560px);overflow:hidden;background:#322d27;color:var(--cream);isolation:isolate}
+.cue6-stage img{max-width:none}
+
+/* one drawing, 1.6 to 1. Everything on the table is placed in its percentages. */
+.cue6-geo{--W:max(100vw,var(--H,100%)*1.6);position:absolute;width:max(100vw,calc(var(--lvh)*1.6));aspect-ratio:1.6;left:50%;margin-left:calc(max(100vw,var(--lvh)*1.6)/-2);bottom:0;transform-origin:0 0}
+.cue6-far picture img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.cue6-lit2{position:absolute;left:71.12%;top:58.55%;width:20.08%;height:auto;transform-origin:0 0;transform:skewY(.2deg) skewX(1.4deg)}
+.cue6-disp{position:absolute;left:36.38%;top:59.55%;width:19.9%;aspect-ratio:2;transform-origin:0 0;transform:skewY(-1.53deg)}
+.cue6-lit{position:absolute;inset:0;width:100%;height:100%}
+.cue6-near,.cue6-views,.cue6-hear{display:none}
+
+.cue6-title{position:absolute;left:max(var(--gutter),50vw - var(--wrap)/2 + var(--gutter));top:clamp(84px,14vh,150px);z-index:3;max-width:min(470px,100vw - 2*var(--gutter))}
+.cue6-title h3{font-size:clamp(58px,8.2vw,124px);letter-spacing:-.05em;line-height:.92;margin-left:-.04em}
+.cue6-title h3 span{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em;font-size:1.08em}
+.cue6-title p{margin-top:22px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;text-wrap:balance}
+.cue6-look{margin-top:26px;min-height:50px;padding:0 24px;border-radius:25px;background:var(--cream);color:#241c15;font-weight:600;font-size:16.5px;letter-spacing:-.01em;transition:background-color .2s}
+.cue6-look:hover{background:#fff}
+.cue6 [hidden]{display:none}
+.cue6-stage :focus-visible{outline:3px solid var(--cream);outline-offset:4px;border-radius:26px}
+.cue6-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the page's line ends here, beside the heading of this part */
+#projects .wk-line-out{bottom:calc(var(--cue6-end,24px))}
+#projects .wk-line-out::after{content:"";position:absolute;left:75%;bottom:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 7px rgba(232,163,23,.2)}
+/* one dot at a time: this one takes over when the travelling one has arrived */
+#projects .wk-line-out.wk-run::after{opacity:0}#projects .wk-line-out.wk-run.wk-there::after{opacity:1}
+
+/* back on paper */
+.cue6-foot{max-width:var(--wrap);margin:clamp(44px,5.4vw,84px) auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,6vw,88px);align-items:end}
+.cue6-big{font-size:clamp(28px,3.3vw,46px);font-weight:600;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+.cue6-big .serif{font-weight:400;letter-spacing:-.015em;font-size:1.06em}
+.cue6-foot div p{color:var(--mut);line-height:1.55}
+.cue6-foot div p+p{margin-top:12px}
+.cue6-foot b{color:var(--ink);font-weight:600}
+
+@media(max-aspect-ratio:1/1){
+  .cue6-stage{height:var(--svh);min-height:0}
+  /* both lenses across the screen; the wall goes on above them */
+  .cue6-geo{width:142vw;left:-37.6vw;margin:0;bottom:min(26vw,var(--lvh) - var(--svh) + 12vh)}
+  .cue6-far picture img{left:24%;width:76%;bottom:-30%}
+  .cue6-title{left:var(--gutter);top:calc(var(--svh)*.13)}
+  .cue6-title h3{font-size:clamp(66px,19.4vw,150px)}
+  .cue6-title p{font-size:clamp(19px,5vw,30px);margin-top:16px}
+}
+@media(max-width:820px){.cue6-foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:480px){.cue6-title{top:76px;max-width:27vw}.cue6-title h3{font-size:44px}.cue6-title p{font-size:15px;margin-top:10px}.cue6-look{margin-top:12px;min-height:44px}}
+
+/* ---- the moving block ---- */
+.cue6-live .cue6-track{height:calc(var(--lvh) + var(--go))}
+.cue6-live{--go:calc(var(--svh)*.95)}
+.cue6-live .cue6-stage{touch-action:pan-y;position:sticky;top:0;height:var(--lvh);min-height:0;overflow:clip}
+.cue6-live .cue6-far,.cue6-live .cue6-near{will-change:transform}
+.cue6-live .cue6-near{display:block;position:absolute;left:0;top:0;height:auto;transform-origin:0 0}
+.cue6-live .cue6-views,.cue6-live .cue6-view{display:block;position:absolute;inset:0}
+.cue6-views{opacity:0}
+.cue6-view{transition:opacity .7s ease}
+.cue6-view.cue6-new{opacity:0;transition:none}
+.cue6-place{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.cue6-view i{position:absolute;inset:0;background:#120c07;opacity:.5}
+.cue6-view[data-place=shop] i{opacity:.56}.cue6-view[data-place=home] i{opacity:.54}
+/* a little shade in the glass, where the green words stand */
+.cue6-views::after{content:"";position:absolute;left:calc(var(--dx) - var(--dw)*.14);top:calc(var(--dy) - var(--dw)*.14);width:calc(var(--dw)*1.28);height:calc(var(--dw)*.78);background:url(img/cue/shade.webp) 0 0/100% 100%}
+.cue6-frame{position:absolute;left:var(--gx);top:var(--gy);width:var(--gw);height:auto}
+.cue6-live .cue6-dispbox{inset:0;width:auto;margin:0;aspect-ratio:auto}
+.cue6-live .cue6-disp{left:0;top:0;width:var(--dw);height:calc(var(--dw)/2);transform:none;will-change:transform}
+/* the sentence as light, and the wave at ten: both live inside the lens and are removed when done */
+.cue6-light,.cue6-wave{position:absolute;pointer-events:none}
+.cue6-light{left:0;top:0;opacity:0}
+.cue6-light i{position:absolute;left:0;top:0;height:4px;border-radius:2px;background:#62f5a5;box-shadow:0 0 10px rgba(98,245,165,.55)}
+.cue6-wave i{position:absolute;left:0;top:-1.5px;width:14px;height:3px;border-radius:2px;background:#62f5a5;transform-origin:0 50%}
+.cue6-wave u{position:absolute;border:3px solid #62f5a5;border-radius:50%}
+.nav.cue6-nav.cue6-nav{background:rgba(34,27,20,.74);backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(min-width:821px){.nav.cue6-nav.cue6-nav .brand-role,.nav.cue6-nav.cue6-nav .nav-links a:not(.nav-cta){color:#efe6da}}
+.cue6-lit{transition:opacity .3s ease}
+.cue6-lit.cue6-gone{opacity:0}
+.cue6-live .cue6-hear{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;opacity:0;transition:opacity .2s}
+.cue6-hear i{width:4.2%;aspect-ratio:1;border-radius:50%;background:#62f5a5;box-shadow:0 0 24px rgba(98,245,165,.6)}
+.cue6-listen .cue6-hear{opacity:1}
+.cue6-listen .cue6-hear i{animation:cue6-hear .72s ease-in-out infinite}
+.cue6-listen .cue6-hear i:nth-child(2){animation-delay:.12s}.cue6-listen .cue6-hear i:nth-child(3){animation-delay:.24s}
+@keyframes cue6-hear{0%,100%{transform:scale(.55);opacity:.45}40%{transform:scale(1.25);opacity:1}}
+
+.cue6-ui{position:absolute;inset:0 0 auto;height:var(--svh);z-index:4;opacity:0;pointer-events:none}
+.cue6-in .cue6-ui>button,.cue6-in .cue6-says{pointer-events:auto}
+.cue6 .cue6-hint{text-wrap:balance}
+.cue6-hint{position:absolute;left:50%;top:var(--hy);width:min(var(--dw),40em);translate:-50% 0;text-align:center;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.022em;line-height:1.22;text-shadow:0 0 18px rgba(18,12,7,.75),0 0 4px rgba(18,12,7,.5)}
+.cue6-tap{position:absolute;left:var(--dx);top:var(--dy);width:var(--dw);height:calc(var(--dw)/2);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cue6-stage .cue6-tap:focus-visible{border-radius:18px;outline-offset:6px}
+.cue6-ring{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;border:3px solid var(--cream);pointer-events:none;z-index:5;opacity:0}
+
+/* what you say: speech bubbles, not a menu */
+.cue6-says{position:absolute;left:0;right:0;bottom:var(--sb);display:flex;justify-content:center;gap:12px}
+.cue6-says button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cue6-says button,.cue6-fly{min-height:50px;padding:9px 22px 11px;border-radius:25px 25px 6px 25px;background:var(--cream);color:#241c15;font:italic 400 clamp(20px,1.7vw,24px)/1.15 var(--serif);letter-spacing:-.003em;white-space:nowrap;box-shadow:0 8px 26px -8px rgba(12,7,3,.6);transition:background-color .25s,color .25s,opacity .25s}
+.cue6-says button::before,.cue6-fly::before{content:"\201C"}.cue6-says button::after,.cue6-fly::after{content:"\201D"}
+.cue6-says button:hover{background:#fff}
+.cue6-says button[aria-pressed=true]{background:#241c15;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(255,245,230,.75)}
+.cue6-says button:focus-visible{border-radius:25px 25px 6px 25px}
+.cue6-fly{position:absolute;left:0;top:0;z-index:6;display:flex;align-items:center;pointer-events:none;transform-origin:50% 50%}
+.cue6-says .cue6-next{animation:cue6-next 1.1s ease-in-out 3}
+@keyframes cue6-next{50%{transform:scale(1.045)}}
+@media(max-aspect-ratio:1/1){
+  .cue6-hint{font-size:clamp(20px,3.6vw,30px);width:calc(var(--dw)*.88)}
+  .cue6-says{flex-direction:column;align-items:center;gap:9px}
+  .cue6-says button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cue6-says button,.cue6-fly{font-size:clamp(16px,5.2vw,30px);min-height:46px;padding:7px 19px 9px}
+}
+@media(max-height:480px){.cue6-hint{font-size:17px}.cue6-says button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cue6-says button,.cue6-fly{font-size:18px;min-height:44px;padding:4px 16px 6px}.cue6-says{gap:8px}}
+/* a small phone on its side, or a zoomed window: all three sentences fit in one row */
+@media(max-width:720px) and (min-aspect-ratio:1/1){.cue6-says{gap:6px}.cue6-says button,.cue6-fly{font-size:16px;padding:4px 11px 6px}}
+@media(prefers-reduced-motion:reduce){.cue6 *{transition:none!important;animation:none!important}}
+@media print{.cue6-live .cue6-track{height:auto}.cue6-live .cue6-stage{position:relative;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cue6-live .cue6-far{transform:none!important;visibility:visible!important}.cue6-live .cue6-near,.cue6-live .cue6-dispbox,.cue6-live .cue6-views,.cue6 .cue6-ui,.cue6 .cue6-lit2{display:none}.cue6-title{opacity:1!important;transform:none!important}}
+/* very wide and low: the drawn frame ends before the screen does, so its bridge fades out */
+@media(min-aspect-ratio:19/10){.cue6-frame{-webkit-mask:linear-gradient(90deg,#000 88%,transparent 99%);mask:linear-gradient(90deg,#000 88%,transparent 99%)}}
