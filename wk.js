@@ -40,7 +40,7 @@
   };
   root.classList.add('wk-js');
   var pics=[].slice.call(root.querySelectorAll('[data-wk-pic]'));
-  pics.forEach(function(p){ p.querySelectorAll('.wk-num,.wk-unit:not(.wk-end),.wk-end-dot').forEach(function(t){ t.classList.add('wk-late'); }); build[p.dataset.wkPic](p.querySelector('svg')); });
+  pics.forEach(function(p){ p.querySelectorAll('.wk-end-dot').forEach(function(t){ t.classList.add('wk-late'); }); build[p.dataset.wkPic](p.querySelector('svg')); });
 
   // the line: a window that opens downward (transform only), with the amber dot at its edge
   var lines=[].map.call(document.querySelectorAll('[data-wk-line]'),function(l){
