@@ -219,3 +219,7 @@
   .wk-pic,.wk-in li,.wk-side article,.wk-hello{break-inside:avoid}
   .wk-pic svg,.wk-hello{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+/* the code behind CanUEven and CloseDesk */
+.wk-gh.btn{margin-top:24px;min-height:44px;color:#fff;gap:10px}
+.wk-gh.btn svg{width:18px;height:18px;flex:none;transform:none;margin:0}
