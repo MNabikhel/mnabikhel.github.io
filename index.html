@@ -18,7 +18,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.fx,.reveal{opacity:1!important;transform:none!important;filter:none!important}.row .bar i{width:var(--w)}.spark rect{transform:none}</style></noscript>
+<link rel="stylesheet" href="op.css">
+<script>/* the opening scene runs only where it fits; otherwise the page is still */
+if(matchMedia('(prefers-reduced-motion:no-preference) and (min-width:821px) and (min-height:560px),(prefers-reduced-motion:no-preference) and (max-width:820px) and (min-width:340px) and (min-height:600px)').matches)document.documentElement.classList.add('op-live');</script>
+<noscript><style>.intro{display:none}.fx,.reveal{opacity:1!important;transform:none!important;filter:none!important}.row .bar i{width:var(--w)}.spark rect{transform:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +45,9 @@
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
+<!-- ================= OPENING: hero, numbers, Northgate (op.css, op.js) ================= -->
+<main id="main">
+<div class="op" id="op"><div class="op-view"><div class="op-stage">
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
     <div class="grid"></div><div class="grid-fine"></div>
@@ -50,7 +55,7 @@
     <div class="fade"></div>
   </div>
   <div class="wrap hero-in">
-    <div>
+    <div class="op-text">
       <div class="status fx"><span class="pulse"></span>AI Analyst · Corporate Finance<span class="sm-hide"> · PCL</span></div>
       <h1>
         <span class="line fx fxd1">From ledgers</span>
@@ -59,107 +64,108 @@
       <p class="lead fx fxd3"><b>Muntaz Nabikhel</b> — BCom Finance, University of Alberta. AI Analyst in Corporate Finance at PCL Construction; accountant by training. I turn financial data into decisions — and automate anything that shouldn't be done by hand twice.</p>
       <div class="hero-ctas fx fxd4">
         <a class="btn btn-primary" href="#featured">See the work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
       </div>
-      <div class="hero-meta fx fxd5">
-        <div><div class="k">Focus</div><div class="v">Corporate finance · AI</div></div>
-        <div><div class="k">Toolkit</div><div class="v">Power BI · VBA · Python · AI</div></div>
-        <div><div class="k">Operating loop</div><div class="v">Direct · Generate · Verify</div></div>
-      </div>
     </div>
 
-    <div class="mock-wrap fx fxd4" role="img" aria-label="Preview of the Northgate WIP dashboard: KPI tiles, WIP schedule bars, and GP% chart with Larkspur flagged red">
-      <div class="float-tag tl"><b>3 hrs</b> built with AI · a 20-hour job by hand</div>
-      <div class="mock">
-        <div class="mock-bar"><span class="t">Northgate Constructors — Portfolio WIP Overview</span><span class="s">SYNTHETIC DATA</span></div>
-        <div class="mock-body">
-          <div class="kpis">
-            <div class="kpi"><div class="kv">$371M</div><div class="kk">Contract value revised</div></div>
-            <div class="kpi"><div class="kv">$209M</div><div class="kk">Earned revenue</div></div>
-            <div class="kpi"><div class="kv neg">($18M)</div><div class="kk">Over/(under) billing</div></div>
-            <div class="kpi"><div class="kv">6.4%</div><div class="kk">Gross profit</div></div>
+    <span class="op-seat" aria-hidden="true"></span>
+    <!-- the one dashboard; all of its figures are made up -->
+    <div class="op-cam" role="img" aria-label="The Northgate WIP dashboard, synthetic data: contract value, earned revenue, billing and gross profit, a schedule of eight jobs with P-106 flagged red at 88.5% complete and 2.0% gross profit, the billing position of each job, and the change orders of P-105">
+      <div class="op-dash fx fxd4" aria-hidden="true">
+        <div class="op-shell"></div>
+        <div class="op-bar">Northgate Constructors<span>SYNTHETIC DATA</span></div>
+        <div class="op-body">
+          <div class="op-kpis">
+            <div class="op-kpi op-same"><div class="op-face op-face-a"><span class="op-n">$371M</span><span class="op-k">Contract value revised</span></div><div class="op-face op-face-b"><span class="op-n">$371M</span><span class="op-k">Portfolio modeled in this dashboard</span></div></div>
+            <div class="op-kpi"><div class="op-face op-face-a"><span class="op-n">$209M</span><span class="op-k">Earned revenue</span></div><div class="op-face op-face-b"><span class="op-n">~208<i>hrs</i></span><span class="op-k">Saved per year by scripting menus</span></div></div>
+            <div class="op-kpi"><div class="op-face op-face-a"><span class="op-n neg">($18M)</span><span class="op-k">Over/(under) billing</span></div><div class="op-face op-face-b"><span class="op-n">10<i>min</i></span><span class="op-k">Overhead report, once several hours</span></div></div>
+            <div class="op-kpi"><div class="op-face op-face-a"><span class="op-n">6.4%</span><span class="op-k">Gross profit</span></div><div class="op-face op-face-b"><span class="op-n">5<i>min</i></span><span class="op-k">Payroll reporting cycle, end to end</span></div></div>
           </div>
-          <div class="mock-grid">
-            <div class="mock-panel">
-              <div class="ph">WIP schedule <span class="sub">% COMPLETE</span></div>
-              <div class="rows">
-                <div class="row"><span class="id">P-107</span><span class="bar"><i style="--w:34.9%"></i></span><span class="val">34.9%</span></div>
-                <div class="row"><span class="id">P-104</span><span class="bar"><i style="--w:62.3%"></i></span><span class="val">62.3%</span></div>
-                <div class="row"><span class="id">P-101</span><span class="bar"><i style="--w:72.3%"></i></span><span class="val">72.3%</span></div>
-                <div class="row"><span class="id">P-108</span><span class="bar"><i style="--w:20.1%"></i></span><span class="val">20.1%</span></div>
-                <div class="row"><span class="id">P-102</span><span class="bar"><i style="--w:98.1%"></i></span><span class="val">98.1%</span></div>
-                <div class="row"><span class="id">P-103</span><span class="bar"><i style="--w:41.5%"></i></span><span class="val">41.5%</span></div>
-                <div class="row"><span class="id">P-105</span><span class="bar"><i class="warn" style="--w:55.6%"></i></span><span class="val">55.6%</span></div>
-                <div class="row"><span class="id">P-106</span><span class="bar"><i class="flag" style="--w:88.5%"></i></span><span class="val flag">88.5%</span></div>
+          <div class="op-panels">
+            <div class="op-panel op-wip">
+              <div class="op-ph">WIP schedule</div>
+              <div class="op-hd"><span></span><span>% complete</span><span>Gross profit</span></div>
+              <div class="op-sched"><div class="op-rest-rows">
+              <div class="op-row"><span>P-107</span><s><i style="--w:34.9%"></i></s><b>34.9%</b><s class="gp"><i style="--w:100.0%"></i></s><b>12.0%</b></div>
+              <div class="op-row"><span>P-104</span><s><i style="--w:62.3%"></i></s><b>62.3%</b><s class="gp"><i style="--w:75.0%"></i></s><b>9.0%</b></div>
+              <div class="op-row"><span>P-101</span><s><i style="--w:72.3%"></i></s><b>72.3%</b><s class="gp"><i style="--w:66.7%"></i></s><b>8.0%</b></div>
+              <div class="op-row"><span>P-108</span><s><i style="--w:20.1%"></i></s><b>20.1%</b><s class="gp"><i style="--w:66.7%"></i></s><b>8.0%</b></div>
+              <div class="op-row"><span>P-102</span><s><i style="--w:98.1%"></i></s><b>98.1%</b><s class="gp"><i style="--w:58.3%"></i></s><b>7.0%</b></div>
+              <div class="op-row"><span>P-103</span><s><i style="--w:41.5%"></i></s><b>41.5%</b><s class="gp"><i style="--w:50.0%"></i></s><b>6.0%</b></div>
+              <div class="op-row warn"><span>P-105</span><s><i style="--w:55.6%"></i></s><b>55.6%</b><s class="gp"><i style="--w:41.7%"></i></s><b>5.0%</b></div>
+              </div><div class="op-row flag"><span class="op-halo"></span><span>P-106</span><s><i style="--w:88.5%"></i></s><b>88.5%</b><s class="gp"><i style="--w:16.7%"></i></s><b>2.0%</b></div></div>
+            </div>
+            <div class="op-panel op-bill-p">
+              <div class="op-ph">Billing position<span>Left of the line: underbilled</span></div>
+              <div class="op-bill"><span class="op-zero"></span><div class="op-others">
+              <div class="op-row"><span>P-105</span><u><i style="--l:70.0%;--w:8.5%"></i></u></div>
+              <div class="op-row"><span>P-106</span><u><i style="--l:70.0%;--w:1.3%"></i></u></div>
+              <div class="op-row"><span>P-104</span><u><i style="--l:65.6%;--w:4.4%"></i></u></div>
+              <div class="op-row"><span>P-107</span><u><i style="--l:65.0%;--w:5.0%"></i></u></div>
+              <div class="op-row"><span>P-108</span><u><i style="--l:64.2%;--w:5.8%"></i></u></div>
+              <div class="op-row"><span>P-102</span><u><i style="--l:47.2%;--w:22.8%"></i></u></div>
+              <div class="op-row"><span>P-103</span><u><i style="--l:28.1%;--w:41.9%"></i></u></div>
+              </div><div class="op-row big"><span>P-101</span><u><i style="--l:2.6%;--w:67.4%"></i></u><em>($8.8M)</em></div></div>
+            </div>
+            <div class="op-panel op-cos-p">
+              <div class="op-ph">Change orders, P-105<span>Dashed: pending</span></div>
+              <div class="op-cos">
+            <div class="op-row"><span>CO-01</span><u><i style="--w:59.7%"></i></u><b>$2.0M</b></div>
+            <div class="op-row"><span>CO-02</span><u><i style="--w:38.4%"></i></u><b>$1.3M</b></div>
+            <div class="op-row"><span>CO-03</span><u><i style="--w:96.6%"></i></u><b>$3.2M</b></div>
+            <div class="op-row pend"><span>CO-04</span><u><i style="--w:97.9%"></i></u><b>$3.2M</b></div>
               </div>
             </div>
-            <div class="mock-panel">
-              <div class="ph">GP% vs 5% threshold</div>
-              <svg class="spark" viewBox="0 0 200 118" aria-hidden="true">
-                <text x="0" y="11.5">P-107</text><rect x="36" y="4" width="160" height="9" rx="2"/>
-                <text x="0" y="25.5">P-104</text><rect x="36" y="18" width="120" height="9" rx="2"/>
-                <text x="0" y="39.5">P-101</text><rect x="36" y="32" width="107" height="9" rx="2"/>
-                <text x="0" y="53.5">P-108</text><rect x="36" y="46" width="107" height="9" rx="2"/>
-                <text x="0" y="67.5">P-102</text><rect x="36" y="60" width="93" height="9" rx="2"/>
-                <text x="0" y="81.5">P-103</text><rect x="36" y="74" width="80" height="9" rx="2"/>
-                <text x="0" y="95.5">P-105</text><rect x="36" y="88" width="67" height="9" rx="2"/>
-                <text x="0" y="109.5">P-106</text><rect class="flag" x="36" y="102" width="27" height="9" rx="2"/>
-                <line class="thr" x1="102.7" y1="0" x2="102.7" y2="116"/>
-              </svg>
-            </div>
           </div>
-          <div class="mock-foot"><span>8 PROJECTS · 15 DAX MEASURES</span><span class="flagged"><i></i>P-106 LARKSPUR · 2.0% GP</span></div>
+          <div class="op-foot"><span>8 projects · 15 DAX measures</span><b>P-106 Larkspur · 2.0% GP</b></div>
         </div>
       </div>
-      <div class="float-tag br">Every figure <b>verified line by line</b></div>
     </div>
   </div>
+  <div class="op-tools-w"><ul class="wrap op-tools fx fxd5" aria-label="Daily toolkit">
+    <li>Power BI &amp; DAX</li><li>Excel VBA</li><li>Python</li><li>JD Edwards</li><li>Microsoft Copilot</li><li>LLMs</li>
+  </ul></div>
 </header>
 
-<main id="main">
-<div class="wrap">
-  <div class="tools reveal">
-    <div class="tools-in">
-      <span class="tl">Daily toolkit</span>
-      <ul>
-        <li>Power BI &amp; DAX</li><li>Excel VBA</li><li>Python</li><li>JD Edwards</li><li>Microsoft Copilot</li><li>LLMs</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- ================= STATS ================= -->
-<div class="wrap stats">
+<div class="wrap stats op-nums">
   <div class="stats-grid">
-    <div class="stat reveal"><div class="sv">~208<span class="u"> hrs</span></div><div class="sk"><b>Saved per year</b> by scripting menu generation chain-wide</div></div>
-    <div class="stat reveal d1"><div class="sv">10<span class="u"> min</span></div><div class="sk"><b>Monthly overhead report</b> — down from several hours by hand</div></div>
-    <div class="stat reveal d2"><div class="sv">$371<span class="u">M</span></div><div class="sk"><b>Portfolio modeled</b> in the Northgate WIP dashboard</div></div>
-    <div class="stat reveal d3"><div class="sv">5<span class="u"> min</span></div><div class="sk"><b>Payroll reporting cycle</b>, end to end — realistically an hour each by hand</div></div>
+    <div class="stat"><div class="sv">$371<span class="u">M</span></div><div class="sk"><b>Portfolio modeled</b> in the Northgate WIP dashboard</div></div>
+    <div class="stat"><div class="sv">~208<span class="u"> hrs</span></div><div class="sk"><b>Saved per year</b> by scripting menu generation chain-wide</div></div>
+    <div class="stat"><div class="sv">10<span class="u"> min</span></div><div class="sk"><b>Monthly overhead report</b> — down from several hours by hand</div></div>
+    <div class="stat"><div class="sv">5<span class="u"> min</span></div><div class="sk"><b>Payroll reporting cycle</b>, end to end — realistically an hour each by hand</div></div>
   </div>
 </div>
 
-<!-- ================= FEATURED ================= -->
-<section id="featured" class="pb0">
-  <div class="cine">
-    <div class="wrap">
-      <div class="cine-head">
-        <div>
-          <p class="eyebrow reveal">01 · Featured build</p>
-          <h2 class="reveal d1">Northgate Constructors.<br>A WIP dashboard,<br><span class="serif">end to end.</span></h2>
-        </div>
-        <div class="right">
-          <p class="lead reveal d2">My professional work is confidential. So I built a contractor that isn't — and rebuilt the capability in the open. <b>Directed with AI. Verified by me, line by line.</b></p>
-          <div class="cine-actions reveal d3">
-            <a class="btn btn-light" href="northgate.html">Read the full case study
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn-outline-light" href="northgate.html#lab">Try the Mini-Lab</a>
-          </div>
-        </div>
-      </div>
+<div class="op-night" aria-hidden="true"></div>
+<div class="op-scrim" aria-hidden="true"></div>
+<section class="op-north" id="featured" aria-label="Featured build: Northgate">
+  <div class="wrap">
+    <div class="op-head"><div class="op-in">
+      <p class="eyebrow">01 · Featured build</p>
+      <h2>Northgate Constructors. A WIP dashboard, <span class="serif">end to end.</span></h2>
+      <p class="lead">My professional work is confidential. So I built a contractor that isn't.</p>
+    </div></div>
+    <ul class="op-finds">
+      <li class="op-find" style="--c:#ff7b74"><div class="op-in"><h3>One job is 88% complete and <em>earning 2%.</em></h3><p>Flagged red long before quarter-end would surface it.</p></div></li>
+      <li class="op-find r" style="--c:#f4c65a"><div class="op-in"><h3>One project sits <em>$8.8M behind</em> its earned revenue.</h3><p>Cash effectively lent to the client, visible at a glance.</p></div></li>
+      <li class="op-find r" style="--c:#7fb3e8"><div class="op-in"><h3><em>$3.2M</em> of pending change orders.</h3><p>Tracked outside contract value, exactly where auditors expect them to stay.</p></div></li>
+    </ul>
+  </div>
+</section>
+</div></div></div>
 
+<div class="op-after" id="op-after">
+  <div class="wrap">
+    <h2 class="reveal">3 hours with AI.<br><span class="serif">20 by hand.</span></h2>
+    <p class="lead reveal d1">Eight projects and twelve months of job-cost data, all made up. Directed with AI. Verified by me, line by line.</p>
+    <div class="cine-actions reveal d2">
+      <a class="btn btn-light" href="northgate.html">Read the full case study
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-outline-light" href="northgate.html#lab">Try the Mini-Lab</a>
+    </div>
       <div class="shots reveal">
         <button type="button" class="frame" data-full="screenshot-overview.png" aria-label="Enlarge: Portfolio WIP overview page">
           <span class="frame-bar"><i></i><i></i><i></i><span class="url">northgate / portfolio-wip-overview</span></span>
@@ -172,41 +178,14 @@
           <span class="zoom">Click to enlarge</span>
         </button>
       </div>
-
-      <div class="specs">
-        <div class="spec reveal"><div class="sv">$371<span class="u">M</span></div><div class="sk">Portfolio modeled</div></div>
-        <div class="spec reveal d1"><div class="sv">15</div><div class="sk">DAX measures, verified</div></div>
-        <div class="spec reveal d2"><div class="sv">12<span class="u"> mo</span></div><div class="sk">Job-cost data, 8 projects</div></div>
-        <div class="spec reveal d3"><div class="sv amber">3<span class="u"> hrs</span><span class="vs">not 20+</span></div><div class="sk">Built with AI in 3 hours — a 20-hour job by hand</div></div>
-      </div>
-
-      <div class="finds">
-        <div class="find c-red reveal">
-          <div class="ft">Flag · Red</div>
-          <h4>Margin fade, caught early</h4>
-          <p>One job is <b>88% complete and earning 2%</b> — flagged red on the schedule long before quarter-end would surface it.</p>
-        </div>
-        <div class="find c-amber reveal d1">
-          <div class="ft">Flag · Amber</div>
-          <h4>Silent underbilling</h4>
-          <p>One project sits <b>$8.8M behind its earned revenue</b> — cash effectively lent to the client, visible at a glance.</p>
-        </div>
-        <div class="find c-blue reveal d2">
-          <div class="ft">Watch · Blue</div>
-          <h4>Change-order exposure</h4>
-          <p><b>$3.2M of pending change orders</b> tracked outside contract value — exactly where auditors expect them to stay.</p>
-        </div>
-      </div>
-
       <div class="files reveal">
         <span class="fl">Inspect it yourself</span>
         <a class="file" href="Northgate_WIP_Dashboard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Report <span class="ext">PDF</span></a>
         <a class="file" href="Northgate_Synthetic_Finance_Dataset.xlsx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Dataset <span class="ext">.XLSX</span></a>
         <a class="file" href="Northgate_WIP_Dashboard.pbix" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Power BI file <span class="ext">.PBIX</span></a>
       </div>
-    </div>
   </div>
-</section>
+</div>
 
 <!-- ================= WORK ================= -->
 <section id="work">
@@ -431,6 +410,7 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" tabindex="-1"><button type="button" class="lb-close" id="lbclose" aria-label="Close">×</button><img id="lbimg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" hidden alt="Enlarged dashboard screenshot"></div>
 
+<script src="op.js"></script>
 <script>
 (function(){
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
