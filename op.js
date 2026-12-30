@@ -21,10 +21,19 @@
   function seg(p,a,b){ return clamp((p-a)/(b-a)); }
   function hump(p,a,b,c,d){ return ss(p,a,b)*(1-ss(p,c,d)); }
 
-  var W,H,VW,VH,poses,phone;
+  var W,H,VW,VH,poses,phone,air;
   function box(el){ var x=0,y=0,w=el.offsetWidth,h=el.offsetHeight; while(el && el!==cam){ x+=el.offsetLeft; y+=el.offsetTop; el=el.offsetParent; } return {x:x,y:y,w:w,h:h,cx:x+w/2,cy:y+h/2}; }
   /* put the point (cx,cy) of the dashboard on (vx,vy) of the window, at scale s */
   function pose(cx,cy,vx,vy,s,rx,ry){ return {x:vx-W/2-(cx-W/2)*s, y:vy-H/2-(cy-H/2)*s, s:s, rx:rx||0, ry:ry||0}; }
+
+  function edge(c,right){ return c.x+W/2+(right?.5:-.5)*W*c.s; }
+  function ink(el,right){
+    var w=document.createTreeWalker(el,4), r=document.createRange(), x=right?-1e4:1e4, n;
+    function add(b){ if(b.width) x=right?Math.max(x,b.right):Math.min(x,b.left); }
+    while(n=w.nextNode()) if(n.data.trim()){ r.selectNodeContents(n); [].forEach.call(r.getClientRects(),add); }
+    [].forEach.call(el.querySelectorAll('.btn'),function(b){ add(b.getBoundingClientRect()); });
+    return x;
+  }
 
   function lineH(m){ return parseFloat(getComputedStyle(m).lineHeight)||m.offsetHeight; }
 
@@ -64,7 +73,13 @@
       P.p2=pose(W,big.cy,R,line[1],s2);
       P.p3=pose(W,pend.cy,R,line[2],s2);
       P.end=P.night;
+      // how much air each text has beside the dashboard: it fades as that air closes, so nothing is ever cut through
+      air=[[text,P.hero,1],[head,P.night,1],[finds[0],P.p1,1],[finds[1],P.p2,0],[finds[2],P.p3,0],[last_,P.end,1]].map(function(a){
+        var x=ink(a[0],a[2])-vr.left, g=a[2]?edge(a[1],0)-x:x-edge(a[1],1);
+        return {x:x,left:a[2],tight:g<8,need:Math.min(VW*.03,g*.8)};
+      });
     }
+    track[1][0]=phone?.13:.2;
     marks();
   }
 
@@ -73,7 +88,7 @@
     var s=a.s*Math.pow(b.s/a.s,t), q=Math.abs(b.s-a.s)<.02*a.s?t:(s-a.s)/(b.s-a.s);
     return {x:a.x+(b.x-a.x)*q, y:a.y+(b.y-a.y)*q, s:s, rx:a.rx+(b.rx-a.rx)*t, ry:a.ry+(b.ry-a.ry)*t};
   }
-  var track=[[0,'hero'],[.13,'hero'],[T.full,'full'],[T.go,'full'],[T.seat,'night'],[T.nightB,'night'],[T.a1,'p1'],[T.b1,'p1'],[T.a2,'p2'],[T.b2,'p2'],[T.a3,'p3'],[T.b3,'p3'],[T.end,'end']];
+  var track=[[0,'hero'],[.2,'hero'],[T.full,'full'],[T.go,'full'],[T.seat,'night'],[T.nightB,'night'],[T.a1,'p1'],[T.b1,'p1'],[T.a2,'p2'],[T.b2,'p2'],[T.a3,'p3'],[T.b3,'p3'],[T.end,'end']];
   function camera(p){
     for(var i=1;i<track.length;i++) if(p<=track[i][0]) return mix(poses[track[i-1][1]],poses[track[i][1]],ss(p,track[i-1][0],track[i][0]));
     return poses.end;
@@ -88,14 +103,16 @@
     var c=camera(p);
     t(cam,'translate('+c.x.toFixed(2)+'px,'+c.y.toFixed(2)+'px) perspective(1800px) rotateX('+c.rx.toFixed(3)+'deg) rotateY('+c.ry.toFixed(3)+'deg) scale('+c.s.toFixed(4)+')');
 
+    function clear(i){ var a=!phone&&air[i]; if(!a || a.tight) return 1; return ss(a.left?edge(c,0)-a.x:a.x-edge(c,1),0,a.need); }
+
     // first screen leaves at the speed of the finger
     var up=-Math.min(p,1)*VH;
     t(text,'translateY('+up.toFixed(1)+'px)'); t(tools,'translateY('+up.toFixed(1)+'px)');
-    o(text,1-ss(p,.24,.44)); o(tools,1-ss(p,.1,.3));
+    o(text,(1-ss(p,.24,.44))*clear(0)); o(tools,1-ss(p,.1,.3));
 
     // night
     t(night,'translateY('+(102*(1-ss(p,T.full,T.nightA-.02))).toFixed(2)+'%)');
-    var hd=hump(p,T.nightA-.05,T.nightA+.04,T.nightB+(phone?0:.05),T.nightB+(phone?.09:.12)); o(head,hd); live(head,hd);
+    var hd=hump(p,T.nightA-.05,T.nightA+.04,T.nightB+(phone?0:.05),T.nightB+(phone?.09:.12))*clear(1); o(head,hd); live(head,hd);
 
     // three places: the rest dims, one thing stays lit
     var d1=hump(p,T.nightB+.12,T.a1,T.b1,T.a2-.08), d2=hump(p,T.b1+.08,T.a2,T.b2,T.a3-.04), d3=hump(p,T.b2+.04,T.a3,T.b3,T.end-.12), any=Math.max(d1,d2,d3), lo=.8;
@@ -108,9 +125,9 @@
     var F=phone?[[T.a1-.1,T.a1,T.b1+.18,T.b1+.24],[T.b1+.25,T.b1+.33,T.b2+.11,T.b2+.16],[T.b2+.16,T.b2+.22,T.b3+.05,T.b3+.11]]
                :[[T.nightB+.12,T.nightB+.2,T.b1+.1,T.b1+.2],[T.a2-.14,T.a2-.04,T.b2+.11,T.b2+.16],[T.b2+.16,T.b2+.22,T.b3+.08,T.b3+.16]];
     finds.forEach(function(e,i){
-      var f=F[i]; o(e,hump(p,f[0],f[1],f[2],f[3])); t(e,'translateY('+((seg(p,f[0],f[3])-.5)*-46).toFixed(1)+'px)');
+      var f=F[i]; o(e,hump(p,f[0],f[1],f[2],f[3])*clear(i+2)); t(e,'translateY('+((seg(p,f[0],f[3])-.5)*-46).toFixed(1)+'px)');
     });
-    var e=ss(p,T.end-.12,T.end+.02); o(last_,e); live(last_,e);
+    var e=ss(p,T.end-.12,T.end+.02)*clear(5); o(last_,e); live(last_,e);
     var cs='scale('+seg(p,LEN-1,LEN-.92).toFixed(3)+')'; caps.forEach(function(x){ t(x,cs); });
     if(phone) o(scrim,hump(p,T.nightB+.1,T.a1-.04,T.b3+.07,T.end-.08));
     var lit=p>T.nightA+.02; if(lit!==cam._l){ cam._l=lit; cam.classList.toggle('op-lit',lit); }
