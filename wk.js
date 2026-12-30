@@ -24,7 +24,7 @@
     },
     sheet:function(svg){
       var g=el('g',{},svg);
-      for(var i=0;i<10;i++) el('rect',{x:30+i*48,y:30,width:48,height:306,fill:'#fff','class':'wk-lay',style:'transition-delay:'+(9-i)*110+'ms'},g),
+      for(var i=0;i<10;i++) el('rect',{x:(i?30:18)+i*48,y:30,width:i==9?64:i?48:60,height:306,fill:'#fff','class':'wk-lay',style:'transition-delay:'+(9-i)*110+'ms'},g),
         el('rect',{x:30+i*48,y:30,width:48,height:306,fill:'url(#wk-cell)','class':'wk-lay',style:'transition-delay:'+(9-i)*110+'ms'},g);
     },
     dots:function(svg){
@@ -35,6 +35,8 @@
     }
   };
   root.classList.add('wk-js');
+  var see=document.querySelector('[data-wk-see]');
+  if(see){ see.parentNode.classList.add('wk-js'); new IntersectionObserver(function(es,o){ if(es.some(function(e){ return e.isIntersecting; })){ see.classList.add('wk-on'); o.disconnect(); } },{threshold:.6}).observe(see); }
   var pics=[].slice.call(root.querySelectorAll('[data-wk-pic]'));
   pics.forEach(function(p){ p.querySelectorAll('.wk-num,.wk-unit:not(.wk-end),.wk-end-dot').forEach(function(t){ t.classList.add('wk-late'); }); build[p.dataset.wkPic](p.querySelector('svg')); });
 
@@ -129,8 +131,8 @@
   /* fixed window: x, y, width, height, side it opens from, delay, duration.
      Inside it a clip slides in while the drawing moves the other way, so the line seems to be drawn. */
   var parts=[
-    [825,0,285,150,-1,240,460],[-10,0,835,150,1,240,1000],
-    [825,150,285,202,1,650,480],[550,150,275,202,-1,620,510],[-10,150,560,202,1,720,680]
+    [825,0,285,150,-1,160,330],[-10,0,835,150,1,160,700],
+    [825,150,285,202,1,450,340],[550,150,275,202,-1,430,360],[-10,150,560,202,1,500,480]
   ];
   function play(){
     var u=function(n){return 'calc(var(--u)*'+n+')'},done=[];
@@ -144,14 +146,14 @@
       s.animate([{transform:'translateX('+-px+'px)'},{transform:'none'}],o);
       return w;
     });
-    line.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.4,0,.7,1)',fill:'backwards'});
-    $('.wk-cue-art').animate([{opacity:0},{opacity:1}],{duration:900,delay:1200,easing:'ease-out',fill:'backwards'});
-    $('.wk-cue-show').animate([{opacity:0},{opacity:1}],{duration:700,delay:1800,easing:'ease-out',fill:'backwards'})
+    line.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.4,0,.7,1)',fill:'backwards'});
+    $('.wk-cue-art').animate([{opacity:0},{opacity:1}],{duration:600,delay:750,easing:'ease-out',fill:'backwards'});
+    $('.wk-cue-show').animate([{opacity:0},{opacity:1}],{duration:500,delay:1050,easing:'ease-out',fill:'backwards'})
       .onfinish=function(){wins.forEach(function(w){w.remove()})};
     root.classList.remove('wk-cue-wait');
   }
   var io=new IntersectionObserver(function(es){
     if(es.some(function(e){return e.isIntersecting})){io.disconnect();play()}
-  },{threshold:.35});
+  },{threshold:.25});
   io.observe(glasses);
 })();
