@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.fx,.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<noscript><style>.fx,.reveal{opacity:1!important;transform:none!important;filter:none!important}@media(max-width:820px){.nav-toggle{display:none}.nav-links{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto;padding:0;background:none;border:0;box-shadow:none}.nav-links a:not(.nav-cta){display:none}.nav-links a.nav-cta{margin:0;min-height:44px}}</style></noscript>
 </head>
 <body class="ready">
 <a class="skip" href="#main">Skip to content</a>
@@ -149,6 +149,7 @@
             <div class="field"><input id="l-cd" type="number" min="0" step="100000" value="18336721"></div>
             <label for="l-bd">Billed to date</label>
             <div class="field"><input id="l-bd" type="number" min="0" step="100000" value="18883600"></div>
+            <noscript><p style="margin-top:14px;font-size:15px;color:#a9bbd3">Turn on JavaScript to change the numbers.</p></noscript>
             <div class="presets">
               <span class="pl">Load a scenario</span>
               <button type="button" class="preset on" data-p="larkspur">Larkspur (the flag)</button>
@@ -157,10 +158,10 @@
             </div>
           </div>
           <div class="outs">
-            <div class="out"><div class="ok">% Complete</div><div class="ov neut" id="o-pct">—</div><div class="gauge"><i id="g-pct"></i></div><div class="os">cost to date ÷ estimated total cost</div></div>
-            <div class="out"><div class="ok">Earned revenue</div><div class="ov neut" id="o-er">—</div><div class="os" id="s-er">—</div></div>
-            <div class="out"><div class="ok">Billing position</div><div class="ov" id="o-ou">—</div><div class="os" id="s-ou">—</div></div>
-            <div class="out"><div class="ok">Estimated gross profit</div><div class="ov" id="o-gp">—</div><div class="gauge"><i id="g-gp"></i><span class="mark" id="m-gp"></span></div><div class="os" id="s-gp">—</div></div>
+            <div class="out"><div class="ok">% Complete</div><div class="ov neut" id="o-pct">88.5%</div><div class="gauge"><i id="g-pct"></i></div><div class="os">cost to date ÷ estimated total cost</div></div>
+            <div class="out"><div class="ok">Earned revenue</div><div class="ov neut" id="o-er">$18,711,012</div><div class="os" id="s-er"></div></div>
+            <div class="out"><div class="ok">Billing position</div><div class="ov neut" id="o-ou">+$172,588 overbilled</div><div class="os" id="s-ou"></div></div>
+            <div class="out"><div class="ok">Estimated gross profit</div><div class="ov bad" id="o-gp">$423,000 · 2.0%</div><div class="gauge"><i id="g-gp"></i><span class="mark" id="m-gp"></span></div><div class="os" id="s-gp">below the 5% threshold — this is the red flag on the dashboard</div></div>
           </div>
         </div>
       </div>
@@ -168,7 +169,7 @@
 
     <section id="report">
       <p class="eyebrow reveal">04 · The report</p>
-      <h2 class="reveal">Two pages. Every problem <span class="serif">on the first screen.</span></h2>
+      <h2 class="reveal">Two pages. The portfolio first, <span class="serif">then one job up close.</span></h2>
       <p class="body reveal">An executive overview — KPI row, full WIP schedule with rule-based flags, billing position, margin vs threshold — and a project deep dive with cumulative S-curves, cost mix, and the change-order register. Click to enlarge.</p>
       <div class="cs-shots reveal">
         <button type="button" class="frame" data-full="screenshot-overview.png" aria-label="Enlarge: Portfolio WIP overview page">
@@ -185,7 +186,7 @@
       <div class="finds-light">
         <div class="find-l c-red reveal">
           <span class="ft">Flag · Red</span>
-          <h4>Margin fade, caught early</h4>
+          <h4>Thin margin, flagged</h4>
           <p>Larkspur Transit Garage is <b>88.5% complete earning 2.0%</b> — roughly $425K of profit on a $21M job, one bad month from break-even. Flagged red on the schedule, with no change-order upside left to rescue it.</p>
         </div>
         <div class="find-l c-amber reveal">
@@ -274,6 +275,11 @@
   var gaugeColor={good:'#5ecb8a',warn:'#f4c65a',bad:'#ff7b74',neut:'#7fb3e8'};
   function calc(){
     var cv=+F('l-cv').value||0, co=+F('l-co').value||0, ec=+F('l-ec').value||0, cd=+F('l-cd').value||0, bd=+F('l-bd').value||0;
+    if(!(ec>0)){ // nothing sensible to say until there is an estimate
+      ['o-pct','o-er','o-ou','o-gp'].forEach(function(i){ F(i).textContent='—'; F(i).className='ov neut'; });
+      F('g-pct').style.width=F('g-gp').style.width='0';
+      F('s-er').textContent=F('s-ou').textContent=''; F('s-gp').textContent='enter an estimated total cost'; return;
+    }
     var rcv=cv+co;
     var pct=ec>0?cd/ec:0; if(pct>1.5)pct=1.5;
     var er=pct*rcv, ou=bd-er, gp=rcv-ec, gpp=rcv>0?gp/rcv:0;

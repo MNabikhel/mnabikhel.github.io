@@ -1,0 +1,250 @@
+/* CloseDesk. Nineteen envelopes go into the laptop, and the camera follows them in.
+   Plain rules are the still version (no JavaScript, reduced motion, very low windows).
+   .cd6-live is added by cd6.js when the scroll plays it. */
+.cd6{position:relative;width:100vw;margin:clamp(68px,7vw,100px) 0 0 calc(50% - 50vw);color:var(--deep);
+  --r:1.6;--sx:45.443%;--sy:47.5%;--sw:30.729%;--sh:30.75%}
+.cd6-stage{position:relative}
+.cd6 i{font-style:normal}
+.cd6-set{position:relative;overflow:hidden;overflow:clip;height:clamp(380px,56vw,860px);background:#c9b8a6}
+.cd6-cam{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:var(--r);transform-origin:0 0}
+.cd6-cam picture img{position:absolute;inset:0;width:100%;height:100%}
+.cd6-lcd{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);height:var(--sh);background:#141d2a}
+/* the drawn laptop leaves a strip of desk between screen and keyboard: this closes it */
+.cd6-hinge{position:absolute;left:46.2%;top:79.1%;width:29.4%;height:2.05%;border-radius:0 0 .2vw .2vw;background:linear-gradient(180deg,#0d0f12 0,#15181c 34%,#3b4047 52%,#1d2024 70%,#0f1114 88%,rgba(15,17,20,.55) 100%)}
+.cd6-mail i{position:absolute;background-repeat:no-repeat}
+.cd6-screen,.cd6-frame,.cd6-chin,.cd6-veil,.cd6-tag{display:none}
+.cd6-name{color:#060c14;position:absolute;left:max(var(--gutter),calc(50vw - var(--wrap)/2 + var(--gutter)));top:clamp(28px,6vw,84px);max-width:560px}
+.cd6-name h3{font-size:clamp(56px,8.6vw,128px);letter-spacing:-.055em;line-height:.9;margin-left:-.05em}
+.cd6-name p{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;margin-top:clamp(12px,1.6vw,24px);max-width:17em;text-wrap:balance}
+.cd6-name .serif,.cd6-need{font-size:1.1em}
+.cd6-sum,.cd6-page,.cd6-letter{width:min(100% - 2*var(--gutter),1100px);margin-inline:auto}
+.cd6-sum{margin-top:clamp(48px,6vw,88px)}
+.cd6-count{font-size:clamp(38px,5vw,68px);font-weight:600;letter-spacing:-.04em;line-height:1.02}
+.cd6-n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd6-need{display:inline-block;margin-left:.06em;letter-spacing:-.02em}
+.cd6-page{display:block;margin-top:28px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-lg),0 0 0 1px rgba(15,22,34,.08)}
+.cd6-page img{width:100%;height:auto}
+.cd6-letter{position:relative;max-width:470px;margin-top:32px;padding:26px 28px 24px;background:#fffefb;border-radius:6px;box-shadow:0 1px 2px rgba(20,14,8,.12),0 30px 70px -20px rgba(20,14,8,.5)}
+.cd6-letter:focus{outline:none} /* a place to land, not a control */
+.cd6-from{font-size:14px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere}
+.cd6-from b{color:var(--ink);font-weight:600;margin-right:4px}
+.cd6-letter blockquote{margin:12px 0 0;font-size:17px;line-height:1.42;color:var(--ink-2)}
+.cd6-letter blockquote b{font-weight:600;color:var(--ink);white-space:nowrap}
+.cd6-stamp{width:210px;height:auto;margin:10px 0 6px -4px;transform:rotate(-5deg)}
+.cd6-letter ul{list-style:none}
+.cd6-letter li{position:relative;display:flex;justify-content:space-between;gap:16px;padding:7px 0 8px;font-size:15px;line-height:1.35;color:var(--ink-2)}
+.cd6-letter li b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cd6-letter li::before,.cd6-letter li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#ece7dd}
+.cd6-letter li::after{background:#a8162b;transform-origin:0 0;transform:scaleX(var(--v))}
+.cd6-score{margin-top:14px;font-size:14px;line-height:1.45;color:var(--mut)}
+.cd6-score{display:flex;align-items:center;gap:12px}
+.cd6-score b{font-size:44px;line-height:1;letter-spacing:-.045em;font-weight:700;color:#a8162b}
+.cd6-ask,.cd6-back-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.1}
+.cd6-ask{background:var(--deep);color:#fff;box-shadow:0 14px 30px -12px rgba(12,26,43,.65)}
+.cd6-ask:hover{background:var(--navy)}
+.cd6-back-btn{margin-top:16px;width:100%;min-height:46px;border:1px solid var(--line-2);color:var(--ink)}
+.cd6-back-btn:hover{border-color:var(--ink)}
+.cd6-ask[hidden],.cd6-back-btn[hidden]{display:none}
+
+.cd6-foot{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);padding-top:clamp(36px,4.4vw,64px);color:var(--mut)}
+.cd6-big{font-size:clamp(24px,2.5vw,34px);line-height:1.16;letter-spacing:-.025em;font-weight:600;color:var(--ink);text-wrap:balance}
+.cd6-foot div p{line-height:1.55;max-width:36em}
+.cd6-foot .cd6-made{font-size:14px;margin-top:12px}
+
+@media (max-aspect-ratio:1/1){
+  .cd6{--r:.46168;--sx:6%;--sy:57.341%;--sw:88%;--sh:25.411%}
+  .cd6-hinge{left:7%;top:83.75%;width:86%;height:1.6%}
+  .cd6-set{height:clamp(600px,162vw,1240px)}
+  .cd6-name{top:84px}
+  .cd6-name h3{font-size:clamp(60px,18vw,132px)}
+  .cd6-count{font-size:clamp(32px,9.4vw,68px)}
+}
+@media (max-width:700px){
+  .cd6-foot{grid-template-columns:minmax(0,1fr)}
+  .cd6-letter{padding:20px 20px 18px}
+  .cd6-letter blockquote{font-size:16px}
+  .cd6-letter li{font-size:14.5px;padding:6px 0 7px}
+}
+
+/* played by the scroll */
+.cd6-live{--full:100vh;--bar:0px}
+@supports(height:1lvh){.cd6-live{--full:100lvh;--bar:calc(100lvh - 100svh)}}
+.cd6-live .cd6-run{height:calc(var(--full) + 136vh)}
+.cd6-live .cd6-stage{position:sticky;top:0;height:var(--full);overflow:hidden;overflow:clip;background:#c9b8a6}
+.cd6-live .cd6-set{position:absolute;inset:0;height:auto}
+.cd6-live .cd6-cam{width:max(100%,calc(100vh*var(--r)));bottom:auto;top:0}
+.cd6-live .cd6-cam,.cd6-live .cd6-screen,.cd6-live .cd6-frame,.cd6-live .cd6-chin{will-change:transform}
+.cd6-live .cd6-frame,.cd6-live .cd6-chin{display:block;position:absolute;left:0;top:0;transform-origin:0 0;background:#16191d}
+.cd6-blank{position:absolute;transition:opacity .45s linear}
+.cd6-live .cd6-screen{display:block;position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#fff}
+.cd6-screen img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.cd6-then{opacity:0;transition:opacity .35s linear}
+.cd6-open .cd6-then{opacity:1}
+.cd6-dim{position:absolute;inset:0;background:#141d2a;transition:opacity .6s linear}
+.cd6-live .cd6-page{display:none}
+.cd6-hit{position:absolute;z-index:1;cursor:pointer;visibility:hidden}
+.cd6-live .cd6-sum{transition:opacity .3s linear}
+.cd6-live.cd6-open .cd6-sum{opacity:0}
+.cd6-live.cd6-open .cd6-ask{pointer-events:none}
+.cd6-live .cd6-env{will-change:transform,opacity}
+.cd6-live .cd6-name{top:clamp(84px,13vh,150px)}
+.cd6-live .cd6-sum{position:absolute;left:0;right:0;top:0;width:auto;margin:0;height:100%;pointer-events:none}
+.cd6-live .cd6-count{position:absolute;left:max(var(--gutter),calc(50vw - var(--wrap)/2 + var(--gutter)));top:clamp(82px,11.5vh,112px)}
+.cd6-live .cd6-ask{pointer-events:auto;position:absolute;right:max(var(--gutter),calc(50vw - var(--wrap)/2 + var(--gutter)));top:clamp(88px,12vh,122px)}
+.cd6-live .cd6-veil{display:block;position:absolute;inset:0;background:#1a120b;opacity:0;pointer-events:none;transition:opacity .45s linear}
+.cd6-live.cd6-open .cd6-veil{opacity:.34}
+.cd6-live .cd6-letter{position:absolute;margin:0;left:max(var(--gutter),calc(50vw - var(--wrap)/2 + var(--gutter)));bottom:calc(clamp(20px,4.5vh,48px) + var(--bar));width:430px;max-height:calc(100vh - 96px);max-height:calc(100svh - 96px);overflow:auto;
+  visibility:hidden;opacity:0;transform:translate(9%,-24%) rotate(9deg) scale(.16);transform-origin:50% 50%;
+  transition:transform .5s cubic-bezier(.5,0,.8,.4),opacity .16s linear .34s,visibility 0s .5s}
+.cd6-live.cd6-open .cd6-letter{visibility:visible;opacity:1;transform:rotate(-1.4deg);transition:transform .8s cubic-bezier(.2,1.18,.36,1),opacity .14s linear,visibility 0s}
+/* the letter lands, the stamp comes down on it, the reasons fill, the score is last */
+.cd6-live .cd6-stamp{opacity:0;transform:rotate(-9deg) scale(1.55);transition:opacity .15s linear}
+.cd6-live.cd6-open .cd6-stamp{opacity:1;transform:rotate(-5deg);transition:transform .2s cubic-bezier(.6,0,.9,.5) .95s,opacity .1s linear .95s}
+.cd6-live.cd6-open .cd6-letter{animation:cd6-jolt .34s ease-out 1.15s}
+@keyframes cd6-jolt{0%{rotate:0deg}28%{rotate:1.7deg}62%{rotate:-.7deg}100%{rotate:0deg}}
+.cd6-live .cd6-score b{opacity:0;transform:scale(.7);transform-origin:0 60%;transition:opacity .15s linear}
+.cd6-live.cd6-open .cd6-score b{opacity:1;transform:none;transition:opacity .2s linear 2.1s,transform .4s cubic-bezier(.2,1.3,.4,1) 2.1s}
+.cd6-live .cd6-letter li::after{transform:scaleX(0);transition:transform .2s linear .3s}
+.cd6-live.cd6-open .cd6-letter li::after{transform:scaleX(var(--v));transition:transform .75s var(--ease) 1.3s}
+.cd6-live .cd6-veil{z-index:2}.cd6-live .cd6-letter{z-index:3}
+@media (max-aspect-ratio:1/1){
+  .cd6-live .cd6-ask{right:auto;left:var(--gutter);top:calc(clamp(84px,11.2vh,122px) + var(--air,0px) + clamp(32px,9.4vw,68px)*1.02 + 14px);min-height:46px;white-space:nowrap}
+  .cd6-live .cd6-letter{left:16px;right:16px;width:auto;max-width:440px;margin-inline:auto;bottom:calc(18px + var(--bar))}
+  .cd6-stamp{width:178px;margin:8px 0 4px -4px}
+  .cd6-live .cd6-name{top:clamp(86px,12vh,126px)}
+  .cd6-live .cd6-count{top:calc(clamp(84px,11.2vh,122px) + var(--air,0px))}
+}
+@media (min-width:701px) and (max-aspect-ratio:1/1){
+  .cd6-live .cd6-name{top:96px}.cd6-live .cd6-name h3{font-size:104px}.cd6-live .cd6-name p{margin-top:12px}
+  .cd6-live .cd6-letter{max-width:480px;bottom:calc(48px + var(--bar))}
+}
+
+/* The heap: 19 envelopes, each its own picture with its own shadow, cut from one sheet. Written by a script. */
+@media (max-aspect-ratio:1/1){
+.cd6-e4{left:0.00%;top:87.03%;width:12.90%;height:12.97%;background-size:1240.31% 363.35%;background-position:0.000% 0.000%}
+.cd6-e9{left:6.90%;top:87.26%;width:50.50%;height:12.60%;background-size:316.83% 373.99%;background-position:12.146% 0.000%}
+.cd6-e14{left:6.40%;top:82.55%;width:49.20%;height:9.79%;background-size:325.20% 481.60%;background-position:57.942% 0.000%}
+.cd6-e6{left:50.00%;top:84.07%;width:49.20%;height:9.51%;background-size:325.20% 495.63%;background-position:0.000% 34.969%}
+.cd6-e8{left:39.60%;top:90.77%;width:52.20%;height:9.23%;background-size:306.51% 510.50%;background-position:46.011% 34.714%}
+.cd6-e13{left:58.30%;top:81.26%;width:41.70%;height:9.19%;background-size:383.69% 513.07%;background-position:86.391% 34.672%}
+.cd6-e12{left:62.00%;top:92.47%;width:38.00%;height:7.53%;background-size:421.05% 626.38%;background-position:0.000% 57.692%}
+.cd6-e10{left:67.90%;top:90.81%;width:32.10%;height:7.06%;background-size:498.44% 667.32%;background-position:30.023% 57.028%}
+.cd6-e15{left:30.10%;top:82.04%;width:50.00%;height:6.97%;background-size:320.00% 676.16%;background-position:64.455% 56.897%}
+.cd6-e17{left:7.60%;top:80.61%;width:49.90%;height:6.88%;background-size:320.64% 685.23%;background-position:0.000% 75.917%}
+.cd6-e16{left:73.30%;top:81.35%;width:26.70%;height:6.79%;background-size:599.25% 694.56%;background-position:37.734% 75.744%}
+.cd6-e5{left:0.00%;top:93.86%;width:29.30%;height:6.14%;background-size:546.08% 767.67%;background-position:59.220% 74.550%}
+.cd6-e18{left:49.10%;top:78.76%;width:46.40%;height:6.14%;background-size:344.83% 767.67%;background-position:94.278% 74.550%}
+.cd6-e11{left:30.60%;top:83.70%;width:46.70%;height:5.91%;background-size:342.61% 797.66%;background-position:0.000% 91.265%}
+.cd6-e7{left:0.00%;top:84.86%;width:40.20%;height:4.99%;background-size:398.01% 945.37%;background-position:39.316% 89.266%}
+.cd6-e2{left:86.80%;top:95.84%;width:13.20%;height:4.16%;background-size:1212.12% 1134.44%;background-position:59.741% 87.540%}
+.cd6-s9{left:3.70%;top:87.17%;width:61.60%;height:12.83%;background-size:1038.96% 1479.71%;background-position:70.055% 85.609%}
+.cd6-s4{left:0.00%;top:88.69%;width:19.20%;height:11.27%;background-size:3333.33% 1673.77%;background-position:75.451% 84.896%}
+.cd6-s13{left:54.90%;top:81.26%;width:45.20%;height:10.90%;background-size:1415.93% 1730.51%;background-position:82.246% 84.719%}
+.cd6-s10{left:63.90%;top:89.75%;width:36.20%;height:10.25%;background-size:1777.78% 1856.36%;background-position:88.742% 84.369%}
+.cd6-s8{left:35.00%;top:90.21%;width:65.00%;height:9.79%;background-size:987.65% 1926.42%;background-position:99.722% 84.194%}
+.cd6-s6{left:49.00%;top:84.44%;width:51.00%;height:9.70%;background-size:1259.84% 1963.46%;background-position:0.000% 97.730%}
+.cd6-s14{left:2.80%;top:83.75%;width:60.20%;height:9.60%;background-size:1066.67% 1963.46%;background-position:9.034% 97.730%}
+.cd6-s16{left:70.50%;top:81.44%;width:29.60%;height:8.77%;background-size:2162.16% 2172.34%;background-position:18.676% 97.228%}
+.cd6-s15{left:31.10%;top:82.64%;width:53.40%;height:8.49%;background-size:1203.01% 2219.57%;background-position:24.744% 97.128%}
+.cd6-s12{left:59.00%;top:91.74%;width:41.00%;height:8.22%;background-size:1568.63% 2320.45%;background-position:33.378% 96.929%}
+.cd6-s11{left:30.00%;top:83.61%;width:51.40%;height:7.57%;background-size:1250.00% 2490.24%;background-position:41.168% 96.633%}
+.cd6-s17{left:6.80%;top:82.73%;width:57.20%;height:6.37%;background-size:1118.88% 3002.94%;background-position:50.652% 95.947%}
+.cd6-s5{left:0.00%;top:93.91%;width:36.80%;height:6.09%;background-size:1739.13% 3093.94%;background-position:58.687% 95.850%}
+.cd6-s7{left:0.00%;top:85.18%;width:43.00%;height:5.91%;background-size:1495.33% 3190.62%;background-position:65.707% 95.753%}
+.cd6-s18{left:47.70%;top:81.35%;width:51.60%;height:5.63%;background-size:1240.31% 3403.33%;background-position:74.235% 95.560%}
+.cd6-s2{left:83.00%;top:95.11%;width:17.00%;height:4.89%;background-size:3809.52% 3926.92%;background-position:78.626% 95.176%}
+.cd6-e3{left:16.00%;top:99.17%;width:58.20%;height:0.83%;background-size:274.91% 5672.22%;background-position:0.000% 100.000%}
+.cd6-s3{left:21.40%;top:99.72%;width:36.40%;height:0.28%;background-size:1758.24% 102100.00%;background-position:38.834% 98.333%}
+.cd6-e0{display:none}
+.cd6-s0{display:none}
+.cd6-e1{display:none}
+.cd6-s1{display:none}
+.cd6-near .cd6-mail i,.cd6:not(.cd6-js) .cd6-mail i{background-image:url(img/desk/heap-tall.webp)}
+}
+@media (min-aspect-ratio:1001/1000){
+.cd6-e18{left:16.93%;top:76.50%;width:21.61%;height:21.42%;background-size:385.54% 335.02%;background-position:0.000% 0.000%}
+.cd6-e13{left:41.72%;top:81.92%;width:13.91%;height:18.08%;background-size:599.25% 396.77%;background-position:31.433% 0.000%}
+.cd6-e11{left:20.31%;top:78.50%;width:21.51%;height:13.42%;background-size:387.41% 534.78%;background-position:58.130% 0.000%}
+.cd6-e16{left:23.02%;top:83.17%;width:21.25%;height:12.58%;background-size:392.16% 570.20%;background-position:92.869% 0.000%}
+.cd6-e4{left:0.00%;top:85.17%;width:12.81%;height:12.25%;background-size:650.41% 585.71%;background-position:0.000% 36.555%}
+.cd6-e17{left:29.06%;top:76.50%;width:20.10%;height:12.25%;background-size:414.51% 585.71%;background-position:20.593% 36.555%}
+.cd6-e14{left:18.44%;top:88.17%;width:24.53%;height:11.83%;background-size:339.70% 606.34%;background-position:56.687% 36.300%}
+.cd6-e6{left:4.11%;top:80.42%;width:19.43%;height:11.08%;background-size:428.95% 647.37%;background-position:90.872% 35.852%}
+.cd6-e2{left:2.40%;top:89.25%;width:23.02%;height:10.75%;background-size:361.99% 667.44%;background-position:0.000% 56.284%}
+.cd6-e5{left:6.04%;top:72.08%;width:19.69%;height:10.08%;background-size:423.28% 711.57%;background-position:36.498% 55.676%}
+.cd6-e10{left:26.88%;top:90.00%;width:21.67%;height:10.00%;background-size:384.62% 717.50%;background-position:69.932% 55.601%}
+.cd6-e3{left:22.50%;top:84.33%;width:21.09%;height:9.33%;background-size:395.06% 768.75%;background-position:0.000% 72.764%}
+.cd6-e7{left:5.73%;top:70.25%;width:17.86%;height:9.33%;background-size:466.47% 768.75%;background-position:32.538% 72.764%}
+.cd6-e0{left:18.75%;top:75.17%;width:19.11%;height:9.08%;background-size:435.97% 789.91%;background-position:61.314% 72.473%}
+.cd6-e8{left:24.79%;top:84.17%;width:20.36%;height:8.92%;background-size:409.21% 804.67%;background-position:93.218% 72.281%}
+.cd6-e9{left:17.76%;top:74.33%;width:15.31%;height:8.83%;background-size:544.22% 812.26%;background-position:0.000% 87.550%}
+.cd6-e12{left:45.10%;top:81.17%;width:21.46%;height:7.92%;background-size:388.35% 906.32%;background-position:25.084% 86.292%}
+.cd6-e15{left:35.36%;top:76.50%;width:20.73%;height:6.33%;background-size:402.01% 1132.89%;background-position:59.401% 84.204%}
+.cd6-s18{left:14.95%;top:74.92%;width:27.50%;height:25.00%;background-size:1212.12% 1148.00%;background-position:76.022% 84.097%}
+.cd6-e1{left:29.69%;top:68.92%;width:17.45%;height:6.00%;background-size:477.61% 1195.83%;background-position:98.972% 83.777%}
+.cd6-s13{left:39.22%;top:81.58%;width:20.52%;height:18.33%;background-size:1632.65% 1565.45%;background-position:0.000% 95.658%}
+.cd6-s16{left:21.15%;top:81.75%;width:24.79%;height:17.67%;background-size:1344.54% 1624.53%;background-position:6.887% 95.421%}
+.cd6-s11{left:17.71%;top:77.00%;width:27.19%;height:17.33%;background-size:1230.77% 1655.77%;background-position:15.306% 95.303%}
+.cd6-s17{left:26.56%;top:74.67%;width:26.88%;height:16.83%;background-size:1240.31% 1722.00%;background-position:24.405% 95.068%}
+.cd6-s6{left:4.01%;top:78.08%;width:23.44%;height:16.33%;background-size:1428.57% 1757.14%;background-position:33.065% 94.951%}
+.cd6-s3{left:21.35%;top:82.33%;width:23.33%;height:14.50%;background-size:1428.57% 2002.33%;background-position:40.860% 94.254%}
+.cd6-s4{left:0.00%;top:85.75%;width:15.42%;height:14.17%;background-size:2162.16% 2050.00%;background-position:47.444% 94.139%}
+.cd6-s8{left:22.60%;top:82.50%;width:22.60%;height:13.83%;background-size:1481.48% 2100.00%;background-position:53.753% 94.024%}
+.cd6-s14{left:15.94%;top:86.50%;width:27.81%;height:13.50%;background-size:1203.01% 2152.50%;background-position:62.304% 93.910%}
+.cd6-s5{left:5.73%;top:72.75%;width:22.71%;height:12.67%;background-size:1467.89% 2265.79%;background-position:70.490% 93.682%}
+.cd6-s9{left:15.57%;top:74.17%;width:20.94%;height:12.33%;background-size:1600.00% 2327.03%;background-position:77.600% 93.568%}
+.cd6-s15{left:34.11%;top:74.67%;width:22.81%;height:11.67%;background-size:1467.89% 2460.00%;background-position:85.044% 93.341%}
+.cd6-s7{left:5.21%;top:71.25%;width:20.62%;height:10.67%;background-size:1616.16% 2690.62%;background-position:92.005% 93.004%}
+.cd6-s12{left:43.23%;top:81.83%;width:23.96%;height:10.50%;background-size:1391.30% 2777.42%;background-position:0.000% 100.000%}
+.cd6-s2{left:0.21%;top:90.00%;width:26.67%;height:10.00%;background-size:1250.00% 2870.00%;background-position:8.084% 99.880%}
+.cd6-s0{left:18.75%;top:75.83%;width:19.90%;height:9.83%;background-size:1684.21% 2968.97%;background-position:16.678% 99.760%}
+.cd6-s10{left:24.69%;top:91.00%;width:26.88%;height:9.00%;background-size:1240.31% 3188.89%;background-position:23.793% 99.520%}
+.cd6-s1{left:29.69%;top:69.42%;width:18.44%;height:7.00%;background-size:1818.18% 4100.00%;background-position:31.944% 98.810%}
+.cd6-near .cd6-mail i,.cd6:not(.cd6-js) .cd6-mail i{background-image:url(img/desk/heap.webp)}
+}
+
+/* the phone's picture shows only the list, without the program's own "sample mailbox" tag */
+@media (max-width:599px) and (max-aspect-ratio:1/1){
+  .cd6-live .cd6-tag{display:flex;align-items:center;position:absolute;right:var(--gutter);height:46px;top:calc(clamp(84px,11.2vh,122px) + var(--air,0px) + clamp(32px,9.4vw,68px)*1.02 + 14px);font-size:14px;font-weight:500;color:#1c2430;opacity:0}
+}
+/* small phones: the whole letter fits under the bar */
+@media (max-aspect-ratio:1/1) and (max-height:700px){
+  .cd6-live .cd6-letter{padding:16px 18px 14px;bottom:calc(10px + var(--bar))}
+  .cd6-live .cd6-letter blockquote{margin-top:8px;font-size:15px}
+  .cd6-live .cd6-stamp{width:140px;margin:4px 0 0 -2px}
+  .cd6-live .cd6-letter li{padding:4px 0 5px;font-size:14px}
+  .cd6-live .cd6-score{margin-top:8px}
+  .cd6-live .cd6-back-btn{margin-top:10px}
+}
+/* very low upright windows: the reasons sit closer, so "Put it back" is never cut */
+@media (max-aspect-ratio:1/1) and (max-height:600px){
+  .cd6-live .cd6-letter{padding:12px 16px 12px}
+  .cd6-live .cd6-letter blockquote{margin-top:6px;font-size:14.5px;line-height:1.34}
+  .cd6-live .cd6-stamp{width:112px;margin:2px 0 0 -2px}
+  .cd6-live .cd6-letter li{padding:2px 0 4px;font-size:13.5px}
+  .cd6-live .cd6-score{margin-top:6px;font-size:13px;line-height:1.35}
+  .cd6-live .cd6-score b{font-size:36px}
+  .cd6-live .cd6-back-btn{margin-top:8px;min-height:44px}
+}
+/* a phone on its side gets the still picture; the name stays clear of the bar */
+@media (max-height:499px){.cd6-name{top:84px}.cd6-name h3{font-size:52px}.cd6-name p{font-size:18px;max-width:14em}}
+@media print{.cd6-cam picture img{object-fit:cover}.cd6-lcd,.cd6-mail,.cd6-frame,.cd6-chin{display:none}.cd6-set,.cd6-letter{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* a low, wide window: the same letter, a little tighter */
+@media (min-aspect-ratio:1001/1000) and (max-height:700px){
+  .cd6-live .cd6-letter{padding:16px 22px 14px}
+  .cd6-live .cd6-letter blockquote{margin-top:8px;font-size:16px}
+  .cd6-live .cd6-stamp{width:150px;margin:4px 0 2px -2px}
+  .cd6-live .cd6-letter li{padding:4px 0 6px}
+  .cd6-live .cd6-score{margin-top:8px}
+  .cd6-live .cd6-back-btn{margin-top:10px}
+}
+/* the shortest phones (iPhone SE with the browser's bars showing): the name clears the laptop's lid, and the held row is in view */
+@media (max-width:599px) and (max-aspect-ratio:1/1) and (max-height:579px){
+  .cd6-live .cd6-name{top:76px}
+  .cd6-live .cd6-name h3{font-size:56px}
+  .cd6-live .cd6-name p{font-size:18px;margin-top:8px}
+  .cd6-live .cd6-count{top:74px}
+  .cd6-live .cd6-ask,.cd6-live .cd6-tag{top:calc(74px + clamp(32px,9.4vw,68px)*1.02 + 5px);height:44px;min-height:44px}
+}
+/* 320 px wide: the button and "Sample mailbox" share one row without touching */
+@media (max-width:345px) and (max-aspect-ratio:1/1){.cd6-live .cd6-ask{padding:0 13px;font-size:15px}.cd6-live .cd6-tag{font-size:13px}}
