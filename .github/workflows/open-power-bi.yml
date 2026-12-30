@@ -1,0 +1,26 @@
+# Temporary: opens the rebuilt template in the real Power BI Desktop. Never merged.
+name: Open in Power BI Desktop
+on:
+  push:
+    branches: [claude/power-bi-test]
+permissions:
+  contents: read
+jobs:
+  open:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Power BI Desktop
+        shell: pwsh
+        run: |
+          choco install powerbi -y --no-progress --ignore-checksums:$false
+          Get-ChildItem 'C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe' | Select FullName, @{n='v';e={$_.VersionInfo.FileVersion}}
+      - name: Open, photograph, query
+        shell: pwsh
+        run: ./pbtest.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: out
