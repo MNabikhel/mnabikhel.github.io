@@ -353,10 +353,6 @@
         <path id="wk-cue-lens" d="M825 20C902 20 968 21 1003 28C1042 36 1057 64 1056 110C1055 168 1050 216 1028 256C1004 298 952 312 846 313C744 314 680 304 640 268C608 238 597 178 596 114C595 68 610 40 648 30C682 21 748 20 825 20Z"/>
         <path id="wk-cue-bridge" d="M501 92C524 69 576 69 599 92"/>
         <clipPath id="wk-cue-clip"><use href="#wk-cue-lens"/></clipPath>
-        <clipPath id="wk-cue-clip2"><use href="#wk-cue-lens" transform="matrix(-1 0 0 1 1100 0)"/></clipPath>
-        <radialGradient id="wk-cue-glass" gradientUnits="userSpaceOnUse" cx="825" cy="120" r="290" gradientTransform="translate(0 20) scale(1 .82)">
-          <stop offset="0" stop-color="#12304a"/><stop offset=".5" stop-color="#0a1b2e"/><stop offset="1" stop-color="#050d18"/>
-        </radialGradient>
         <linearGradient id="wk-cue-rim" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="324">
           <stop offset="0" stop-color="#1F4E79"/><stop offset=".45" stop-color="#173b5c"/><stop offset="1" stop-color="#0d2438"/>
         </linearGradient>
@@ -369,32 +365,23 @@
         <linearGradient id="wk-cue-arm" gradientUnits="userSpaceOnUse" x1="1050" y1="0" x2="1098" y2="0">
           <stop offset="0" stop-color="#173b5c"/><stop offset=".6" stop-color="#225684"/><stop offset=".76" stop-color="#2d6897"/><stop offset=".86" stop-color="#12304a"/><stop offset="1" stop-color="#0a1b2c"/>
         </linearGradient>
-        <filter id="wk-cue-soft" x="-20%" y="-30%" width="140%" height="190%"><feGaussianBlur stdDeviation="26"/></filter>
-        <filter id="wk-cue-near" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
-        <filter id="wk-cue-in" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="13"/></filter>
         <g id="wk-cue-half">
           <path d="M1052 84C1066 83 1080 83 1088 84C1093 84.7 1096 86.6 1096 89C1096 91.6 1093 93.2 1088 93.4C1076 94 1064 94 1053 93.6Z" fill="url(#wk-cue-arm)"/>
-          <use href="#wk-cue-lens" fill="url(#wk-cue-glass)"/>
           <g clip-path="url(#wk-cue-clip)">
-            <use href="#wk-cue-lens" fill="none" stroke="#01060d" stroke-width="44" stroke-opacity=".62" filter="url(#wk-cue-in)"/>
             <use href="#wk-cue-lens" fill="none" stroke="url(#wk-cue-under)" stroke-width="7.4"/>
           </g>
           <use href="#wk-cue-lens" fill="none" stroke="url(#wk-cue-rim)" stroke-width="5"/>
           <g clip-path="url(#wk-cue-clip)"><use href="#wk-cue-lens" fill="none" stroke="#030a13" stroke-opacity=".55" stroke-width="2"/></g>
           <use href="#wk-cue-lens" fill="none" stroke="url(#wk-cue-shine)" stroke-width=".9" transform="translate(0 -1.6)"/>
         </g>
-        <g id="wk-cue-cast"><use href="#wk-cue-lens"/><use href="#wk-cue-lens" transform="matrix(-1 0 0 1 1100 0)"/><use href="#wk-cue-bridge" fill="none" stroke="#0c1a2b" stroke-width="7"/></g>
       </defs>
-      <use href="#wk-cue-cast" fill="#0c1a2b" opacity=".34" filter="url(#wk-cue-soft)" transform="translate(27 52) scale(.95 .98)"/>
-      <use href="#wk-cue-cast" fill="#0c1a2b" opacity=".3" filter="url(#wk-cue-near)" transform="translate(0 9)"/>
+      <!-- glass, reflections and shadow: soft parts, drawn once into a picture so scrolling stays smooth -->
+      <image href="wk-glass.webp" x="-60" y="-20" width="1220" height="490"/>
       <!-- bridge, behind the rims -->
       <use href="#wk-cue-bridge" fill="none" stroke="#173b5c" stroke-width="5"/>
       <path d="M505 86.5C527 67.4 573 67.4 595 86.5" fill="none" stroke="#cfe5f8" stroke-opacity=".5" stroke-width=".9"/>
       <use href="#wk-cue-half" transform="matrix(-1 0 0 1 1100 0)"/>
       <use href="#wk-cue-half"/>
-      <!-- reflections -->
-      <g clip-path="url(#wk-cue-clip)"><path d="M610 -20H730L640 340H520Z" fill="#bfe0ff" opacity=".13" filter="url(#wk-cue-in)"/><path d="M770 -20H796L706 340H680Z" fill="#bfe0ff" opacity=".07" filter="url(#wk-cue-near)"/></g>
-      <g clip-path="url(#wk-cue-clip2)"><g transform="translate(-548 0)"><path d="M610 -20H730L640 340H520Z" fill="#bfe0ff" opacity=".13" filter="url(#wk-cue-in)"/><path d="M770 -20H796L706 340H680Z" fill="#bfe0ff" opacity=".07" filter="url(#wk-cue-near)"/></g></g>
       <!-- the line flows into the rim -->
       <path d="M823.75 5C823.6 12 820.5 16.6 812 18.4H838C829.5 16.6 826.4 12 826.25 5Z" fill="#1F4E79"/>
     </svg>
@@ -444,27 +431,16 @@
  </div>
 </article>
 
-    <div class="wk-two">
-      <article>
+    <div class="wk-two reveal">
         <div class="wk-desk">
           <p class="wk-mail wk-held"><i></i><b>Verify payment change by phone</b><span>$48,500</span><em>Held: possible fraud</em></p>
           <p class="wk-mail"><i></i><b>Review possible duplicate invoice</b><span>$12,850</span></p>
           <p class="wk-mail"><i></i><b>Request the missing attachment</b><span>$1,980</span></p>
         </div>
-        <div class="wk-name"><h3>CloseDesk.</h3><a class="wk-go" href="https://github.com/MNabikhel/outlook-email" aria-label="CloseDesk on GitHub">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="wk-two-t"><div class="wk-name"><h3>CloseDesk.</h3><a class="wk-go" href="https://github.com/MNabikhel/outlook-email" aria-label="CloseDesk on GitHub">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <p>Turns a full Outlook inbox into one short page each morning, and holds the emails that look like payment fraud.</p>
         <p class="wk-note">Shown with a made-up inbox. It only reads: it never sends, moves or deletes mail.</p>
-        <details class="wk-more"><summary>Why was this held?</summary><div class="wk-in"><ul role="list"><li>A sender it hasn't seen before.</li><li>A bank change: enough on its own.</li><li>Money, in a hurry.</li></ul></div></details>
-      </article>
-      <article>
-        <div class="wk-aeth" data-wk-see>
-          <svg viewBox="0 0 520 156" role="img" aria-label="120 dots, one for each rule. One is red: it refuses the purchase."><defs><pattern id="wk-rule" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="5.5" fill="#c3cedb"/></pattern></defs><rect width="520" height="156" fill="url(#wk-rule)"/><circle class="wk-no" cx="351" cy="91" r="9"/></svg>
-          <ol role="list"><li class="wk-s1"><b>Refused.</b> Over the limit.</li><li class="wk-s2"><b>Allowed</b> once, by a person.</li><li class="wk-s3"><b>Paid,</b> with a receipt.</li></ol>
-        </div>
-        <div class="wk-name"><h3>Aether.</h3><a class="wk-go" href="https://github.com/MNabikhel/AGENTICFINANCE" aria-label="Aether on GitHub">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <p>An AI agent tries to spend $6,400. Every purchase runs through 120 fixed rules, and no AI gets a vote.</p>
-        <p class="wk-note">Simulated roles and money.</p>
-      </article>
+        <details class="wk-more"><summary>Why was this held?</summary><div class="wk-in"><ul role="list"><li>A sender it hasn't seen before.</li><li>A bank change: enough on its own.</li><li>Money, in a hurry.</li></ul></div></details></div>
     </div>
     <div class="wk-side">
       <article>
@@ -473,14 +449,9 @@
         <a class="wk-go" href="northgate.html#lab">Open the lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article>
-        <h3>Building with AI.</h3>
-        <p>Hands-on, from browser games to model APIs.</p>
-        <details class="wk-more"><summary>The details<span class="wk-hid">: Building with AI</span></summary><div class="wk-in"><p>Anthropic Claude 101 and AI Fluency certified. I'm not attached to any one model: I use whichever fits the problem. I build browser games with AI, working up through increasing complexity, and experiment with model APIs directly. Hands-on time is how I've developed <b>judgment about where AI genuinely adds value, and where it doesn't.</b></p></div></details>
-      </article>
-      <article>
-        <h3>This website.</h3>
-        <p>Directed by me, built with AI.</p>
-        <details class="wk-more"><summary>The details<span class="wk-hid">: This website</span></summary><div class="wk-in"><p>My second AI-directed build. I set the design direction — light, editorial, motion with meaning — and directed Claude through it, with a hand-drawn monogram and zero frameworks. Same loop as the dashboard: <b>direct, generate, verify.</b></p></div></details>
+        <h3>Aether.</h3>
+        <p>An AI agent tries to spend $6,400. It is refused, allowed once by a person, then paid with a receipt. 120 fixed rules; no AI judges the rules. Simulated roles and money.</p>
+        <a class="wk-go" href="https://github.com/MNabikhel/AGENTICFINANCE" aria-label="Aether on GitHub">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
   </div>
@@ -494,17 +465,17 @@
       <h2 class="reveal d1">Credentials.</h2>
     </div>
     <div class="wk-back">
-      <div class="wk-win reveal">
-        <p class="wk-first"><span class="serif">1st place</span></p>
-        <p class="wk-win-t">15% return over six months.</p>
-        <p class="wk-win-s">U of A Investor Club, portfolio management competition, 2022 – 2023 academic year</p>
-      </div>
       <ol role="list" class="wk-path reveal d1">
-        <li class="wk-here"><b>AI Analyst, Corporate Finance</b><span>PCL Construction, Edmonton. Now</span></li>
+        <li class="wk-here"><b>AI Analyst, <span class="serif">Corporate Finance.</span></b><span>PCL Construction. Now</span></li>
         <li><b>Associate Accountant</b><span>CB&amp;I, Fort Saskatchewan. Before PCL</span></li>
         <li><b>Bachelor of Commerce, Finance</b><span>University of Alberta, 2020 – 2024</span>
           <details class="wk-more"><summary>Relevant coursework</summary><div class="wk-in"><p>Investment Principles · Trading &amp; Financial Markets · International Financial Markets · Advanced Portfolio Management</p></div></details></li>
       </ol>
+      <div class="wk-win reveal">
+        <p class="wk-first serif">1st place</p>
+        <p class="wk-win-t">15% return over six months.</p>
+        <p class="wk-win-s">U of A Investor Club, portfolio management competition, 2022 – 2023 academic year</p>
+      </div>
     </div>
     <ul role="list" class="wk-certs reveal">
       <li><b>Claude 101</b><span>Anthropic, 2026</span></li>
@@ -512,6 +483,10 @@
       <li><b>Investing in Cryptocurrencies: Fundamentals &amp; Risks</b><span>Alberta Securities Commission</span></li>
       <li><b>QuickBooks Bootcamp</b><span>RBC Future Launch</span></li>
     </ul>
+    <div class="wk-also reveal">
+      <p><b>Daily toolkit</b> Power BI &amp; DAX · Excel VBA · Python · JD Edwards · Microsoft Copilot · LLMs</p>
+      <details class="wk-more"><summary>Building with AI, and this website</summary><div class="wk-in"><p>Anthropic Claude 101 and AI Fluency certified. I'm not attached to any one model: I use whichever fits the problem. I build browser games with AI, working up through increasing complexity, and experiment with model APIs directly. Hands-on time is how I've developed <b>judgment about where AI genuinely adds value, and where it doesn't.</b></p><p>This website is my second AI-directed build: directed by me, built with AI. I set the design direction — light, editorial, motion with meaning — and directed Claude through it, with a hand-drawn monogram and zero frameworks. Same loop as the dashboard: <b>direct, generate, verify.</b></p></div></details>
+    </div>
   </div>
 </section>
 
@@ -523,7 +498,7 @@
       <div class="wk-hello-t">
         <p class="eyebrow">05 · About &amp; contact</p>
         <h2>Say <span class="serif">hello.</span></h2>
-        <p class="lead">I'm Muntaz — an Edmonton-based AI Analyst in Corporate Finance at PCL Construction, and an accountant by training. I kept meeting work that shouldn't be done by hand twice, and couldn't leave it alone. Now that instinct is the job, running on <b>Power BI, VBA, Python, and AI</b>. My inbox is open.</p>
+        <p class="lead">I'm Muntaz — an AI Analyst in Corporate Finance at PCL Construction, and an accountant by training. I kept meeting work that shouldn't be done by hand twice, and couldn't leave it alone. Now that instinct is the job, running on <b>Power BI, VBA, Python, and AI</b>. My inbox is open.</p>
         <div class="wk-links">
           <a class="btn btn-light" href="mailto:Nabikhel@ualberta.ca">Nabikhel@ualberta.ca
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>

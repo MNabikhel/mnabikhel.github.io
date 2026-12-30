@@ -39,8 +39,6 @@
     }
   };
   root.classList.add('wk-js');
-  var see=document.querySelector('[data-wk-see]');
-  if(see){ see.parentNode.classList.add('wk-js'); new IntersectionObserver(function(es,o){ if(es.some(function(e){ return e.isIntersecting; })){ see.classList.add('wk-on'); o.disconnect(); } },{threshold:.6}).observe(see); }
   var pics=[].slice.call(root.querySelectorAll('[data-wk-pic]'));
   pics.forEach(function(p){ p.querySelectorAll('.wk-num,.wk-unit:not(.wk-end),.wk-end-dot').forEach(function(t){ t.classList.add('wk-late'); }); build[p.dataset.wkPic](p.querySelector('svg')); });
 
@@ -73,7 +71,7 @@
   }
   function ask(){ if(!queued){ queued=true; requestAnimationFrame(draw); } }
   addEventListener('scroll',ask,{passive:true}); addEventListener('resize',function(){ force=true; ask(); });
-  calm.addEventListener('change',function(){ if(calm.matches&&see) see.classList.add('wk-on'); ask(); });
+  calm.addEventListener('change',ask);
   draw();
 })();
 
@@ -125,10 +123,7 @@
   }
   buttons.forEach(function(b){b.addEventListener('click',function(){
     ask(active===b.dataset.say?'day':b.dataset.say);
-    var strip=b.parentNode;
-    if(strip.scrollWidth>strip.clientWidth+1)strip.scrollTo({left:b.offsetLeft-strip.offsetLeft-20,behavior:calm.matches?'auto':'smooth'});
   })});
-  buttons.forEach(function(b){b.addEventListener('focus',function(){var s=b.parentNode;if(b.matches(':focus-visible')&&s.scrollWidth>s.clientWidth+1)s.scrollTo({left:b.offsetLeft-s.offsetLeft-20})})});
   $('.wk-cue-says').hidden=false;
 
   /* entrance, once: the line comes down, splits, draws the glasses, and they become real */
