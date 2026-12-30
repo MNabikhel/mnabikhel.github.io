@@ -15,24 +15,24 @@
       [198,164,130,96].forEach(function(r,ring){
         for(var i=0;i<60;i++){
           var a=(i*6-87)*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
-          if(i%5===0) var h=el('g',{'class':'wk-lay',style:'transition-delay:'+((3-ring)*260+(55-i)*15)+'ms'},g);
+          if(i%5===0) var h=el('g',{'class':'wk-lay',style:'transition-delay:'+((3-ring)*100+(55-i)*6)+'ms'},g);
           tick(h,240+(r-11)*c,240+(r-11)*s,240+(r+11)*c,240+(r+11)*s,3.4);
         }
       });
     },
     ruler:function(svg){
       var g=el('g',{},svg);
-      for(var i=0;i<60;i++){ var x=36+i*8; if(i%5===0) var h=el('g',{'class':'wk-lay',style:'transition-delay:'+(55-i)*22+'ms'},g); tick(h,x,30,x,i%5?72:92,3); }
+      for(var i=0;i<60;i++){ var x=36+i*8; if(i%5===0) var h=el('g',{'class':'wk-lay',style:'transition-delay:'+(55-i)*10+'ms'},g); tick(h,x,30,x,i%5?72:92,3); }
     },
     sheet:function(svg){
       var g=el('g',{},svg);
-      for(var i=0;i<10;i++) el('rect',{x:(i?30:18)+i*48,y:30,width:i==9?64:i?48:60,height:306,fill:'#fff','class':'wk-lay',style:'transition-delay:'+(9-i)*110+'ms'},g),
-        el('rect',{x:30+i*48,y:30,width:48,height:306,fill:'url(#wk-cell)','class':'wk-lay',style:'transition-delay:'+(9-i)*110+'ms'},g);
+      for(var i=0;i<10;i++) el('rect',{x:(i?30:18)+i*48,y:30,width:i==9?64:i?48:60,height:306,fill:'#fff','class':'wk-lay',style:'transition-delay:'+(9-i)*48+'ms'},g),
+        el('rect',{x:30+i*48,y:30,width:48,height:306,fill:'url(#wk-cell)','class':'wk-lay',style:'transition-delay:'+(9-i)*48+'ms'},g);
     },
     dots:function(svg){
       var ring={}, hr=el('g',{},svg);
       for(var r=0;r<13;r++) for(var c=0;c<16;c++){
-        var k=Math.round(Math.hypot(c-7.5,r)); if(!ring[k]) ring[k]=el('g',{'class':'wk-ha',style:'transition-delay:'+k*70+'ms'},svg);
+        var k=Math.round(Math.hypot(c-7.5,r)); if(!ring[k]) ring[k]=el('g',{'class':'wk-ha',style:'transition-delay:'+k*36+'ms'},svg);
         el('circle',{cx:45+c*30,cy:45+r*30,r:7.5,'class':'wk-hr'},hr);
         el('circle',{cx:45+c*30,cy:45+r*30,r:7.5},ring[k]);
       }

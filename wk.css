@@ -39,6 +39,7 @@
 .wk-num{font:600 84px/1 var(--sans);letter-spacing:-.05em;fill:var(--ink)}
 .wk-unit{font:500 20px/1 var(--sans);fill:var(--mut)}
 .wk-dots .wk-unit{font-size:23px}
+.wk-pic .wk-cap{font-weight:600;fill:var(--ink)}
 .wk-dial text{text-anchor:middle}
 .wk-end{text-anchor:end}
 .wk-axis{stroke:var(--line-2);stroke-width:2}
@@ -136,8 +137,9 @@
 .wk-hello .btn-light:hover{background:var(--sky-2)}
 .wk-hello .btn-outline-light{border-color:rgba(255,255,255,.25);color:#fff}
 .wk-hello .btn-outline-light:hover{border-color:#fff;background:rgba(255,255,255,.08)}
-.wk-links{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.wk-face{width:clamp(250px,21.5vw,300px);height:auto;aspect-ratio:300/420;margin:56px 0 56px 56px;object-fit:cover;object-position:100% 50%;border-radius:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)} /* this crop leaves the guests behind out of the picture */
+.wk-place{color:#a9bbd3;font-size:15px;margin-left:6px}
+.wk-links{display:flex;align-items:center;gap:12px;margin-top:32px;flex-wrap:wrap}
+.wk-face{width:clamp(230px,19vw,264px);height:auto;aspect-ratio:300/420;margin:56px 0 56px 56px;object-fit:cover;object-position:100% 50%;border-radius:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)} /* this crop leaves the guests behind out of the picture */
 .wk-hello-t{padding:clamp(40px,3.9vw,56px) clamp(40px,5vw,72px);align-self:center}
 .wk-hello .lead{color:#a9bbd3;max-width:540px}
 
@@ -147,7 +149,7 @@
 }
 @media(max-width:700px){
   .wk-hello{grid-template-columns:minmax(0,1fr)}
-  .wk-face{width:calc(100% - 52px);max-width:300px;margin:26px 0 0 26px}
+  .wk-face{width:172px;margin:26px 0 0 26px}
   .wk-hello-t{padding:32px 26px 38px}
   .wk-side,.wk-two,.wk-back{grid-template-columns:minmax(0,1fr)}
   .wk .btn{white-space:normal;overflow-wrap:anywhere}
@@ -169,17 +171,17 @@
 }
 
 /* before the line arrives (only with JavaScript, only with motion) */
-.wk-js .wk-lay{opacity:1;transition:opacity .5s linear}
+.wk-js .wk-lay{opacity:1;transition:opacity .3s linear}
 .wk-js .wk-on .wk-lay{opacity:0}
 .wk-js .wk-dots .wk-field{opacity:0}
 .wk-js .wk-dots .wk-hr{fill:#cfd8e2}
-.wk-js .wk-dots .wk-ha{opacity:0;transition:opacity .5s linear}
+.wk-js .wk-dots .wk-ha{opacity:0;transition:opacity .3s linear}
 .wk-js .wk-dots .wk-ha circle{fill:var(--amber)}
 .wk-js .wk-dots.wk-on .wk-ha{opacity:1}
-.wk-js .wk-late{opacity:0;transition:opacity .8s linear 1.1s}
+.wk-js .wk-late{opacity:0;transition:opacity .3s linear .5s}
 .wk-js .wk-on .wk-late{opacity:1}
-.wk-js .wk-now{opacity:0;transition:opacity .5s linear 1.5s}
-.wk-js .wk-ruler .wk-now{transition-delay:1.25s}
+.wk-js .wk-now{opacity:0;transition:opacity .3s linear .6s}
+.wk-js .wk-ruler .wk-now{transition-delay:.5s}
 .wk-js .wk-on .wk-now{opacity:1}
 .wk-hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wk a,.wk summary,.wk button{scroll-margin-block:90px 24px}
