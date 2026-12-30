@@ -74,15 +74,16 @@ if(opFits()) document.documentElement.classList.add('op-live');</script>
     <span class="op-seat" aria-hidden="true"></span>
     <!-- the one dashboard; all of its figures are made up -->
     <div class="op-cam" role="img" aria-label="The Northgate WIP dashboard, synthetic data: contract value, earned revenue, billing and gross profit, a schedule of eight jobs with Larkspur flagged red at 88.5% complete and 2.0% gross profit, the billing position of each job, and the change orders of Coyote Flats">
+      <!-- keep "fx": its finished entrance is what makes Chrome redraw the dashboard sharply at every zoom -->
       <div class="op-dash fx fxd4" aria-hidden="true">
         <div class="op-shell"></div>
         <div class="op-bar">Northgate Constructors<span>SYNTHETIC DATA</span></div>
         <div class="op-body">
           <div class="op-kpis">
-            <div class="op-kpi op-same"><i class="op-tile"></i><div class="op-face op-face-a"><span class="op-n">$371M</span><span class="op-k">Contract value revised</span></div><div class="op-face op-face-b"><span class="op-n">$371M</span><span class="op-k">Portfolio modeled in this dashboard</span></div></div>
-            <div class="op-kpi"><i class="op-tile"></i><div class="op-face op-face-a"><span class="op-n">$209M</span><span class="op-k">Earned revenue</span></div><div class="op-face op-face-b"><span class="op-n">~208<i>hrs</i></span><span class="op-k">Saved per year, menus made by script</span></div></div>
-            <div class="op-kpi"><i class="op-tile"></i><div class="op-face op-face-a"><span class="op-n neg">($18M)</span><span class="op-k">Over/(under) billing</span></div><div class="op-face op-face-b"><span class="op-n">10<i>min</i></span><span class="op-k">Overhead report, down from several hours</span></div></div>
-            <div class="op-kpi"><i class="op-tile"></i><div class="op-face op-face-a"><span class="op-n">6.4%</span><span class="op-k">Gross profit</span></div><div class="op-face op-face-b"><span class="op-n">5<i>min</i></span><span class="op-k">Payroll reporting, about an hour by hand</span></div></div>
+            <div class="op-kpi"><div class="op-face"><span class="op-n">$371M</span><span class="op-k">Contract value revised</span></div></div>
+            <div class="op-kpi"><div class="op-face"><span class="op-n">$209M</span><span class="op-k">Earned revenue</span></div></div>
+            <div class="op-kpi"><div class="op-face"><span class="op-n neg">($18M)</span><span class="op-k">Over/(under) billing</span></div></div>
+            <div class="op-kpi"><div class="op-face"><span class="op-n">6.4%</span><span class="op-k">Gross profit</span></div></div>
           </div>
           <div class="op-panels">
             <div class="op-panel op-wip">
@@ -130,15 +131,6 @@ if(opFits()) document.documentElement.classList.add('op-live');</script>
   </ul></div>
 </header>
 
-<div class="wrap stats op-nums">
-  <div class="stats-grid">
-    <div class="stat"><div class="sv">$371<span class="u">M</span></div><div class="sk"><b>Portfolio modeled</b> in the Northgate WIP dashboard</div></div>
-    <div class="stat"><div class="sv">~208<span class="u"> hrs</span></div><div class="sk"><b>Saved per year</b> by scripting menu generation chain-wide</div></div>
-    <div class="stat"><div class="sv">10<span class="u"> min</span></div><div class="sk"><b>Monthly overhead report</b> — down from several hours by hand</div></div>
-    <div class="stat"><div class="sv">5<span class="u"> min</span></div><div class="sk"><b>Payroll reporting cycle</b>, end to end — realistically an hour each by hand</div></div>
-  </div>
-</div>
-
 <div class="op-night" aria-hidden="true"></div>
 <div class="op-scrim" aria-hidden="true"></div>
 <section class="op-north" id="featured" aria-label="Featured build: Northgate">
@@ -151,7 +143,7 @@ if(opFits()) document.documentElement.classList.add('op-live');</script>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div></div>
     <ul class="op-finds">
-      <li class="op-find" style="--c:#ff7b74"><div class="op-in"><h3>One job is 88% complete and <em>earning 2%.</em></h3><p>Flagged red long before quarter-end would surface it.</p></div></li>
+      <li class="op-find" style="--c:#ff7b74"><div class="op-in"><h3>One job is 88% complete and <em>earning 2%.</em></h3><p>A thin margin, flagged red on the schedule.</p></div></li>
       <li class="op-find r" style="--c:#f4c65a"><div class="op-in"><h3>One project sits <em>$8.8M behind</em> its earned revenue.</h3><p>Cash effectively lent to the client, visible at a glance.</p></div></li>
       <li class="op-find r" style="--c:#7fb3e8"><div class="op-in"><h3>One project carries <em>$3.2M of pending</em> change orders.</h3><p>Tracked outside contract value, exactly where auditors expect them to stay.</p></div></li>
     </ul>
